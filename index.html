@@ -12,41 +12,197 @@
     .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; }
     .card h2 { margin:6px 0 8px; font-size:1.2rem; }
-    .btn { display:inline-block; margin-top:12px; padding:10px 14px; background:#f0a830; color:#0d141b; text-decoration:none; border-radius:6px; font-weight:600; }
+    .btn { display:inline-block; margin-top:12px; padding:10px 14px; background:#f0a830; color:#0d141b; text-decoration:none; border:none; border-radius:6px; font-weight:600; cursor:pointer; }
+    .btn-ghost { background:#1c2d3c; color:#eef3f7; border:1px solid #354c61; margin-left:8px; }
     footer { margin-top:40px; font-size:0.9rem; color:#9fb0bf; }
+
+    /* Pipeline CTE (JAI) */
+    .cte-panel { margin-top:36px; background:#14202b; border:1px solid #263645; border-radius:10px; padding:24px; }
+    .cte-stages { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin:16px 0 20px; }
+    .stage { background:#0d141b; border:1px solid #263645; border-radius:8px; padding:12px 14px; }
+    .stage-badge { font-size:0.75rem; font-weight:700; color:#9fb0bf; text-transform:uppercase; letter-spacing:0.06em; }
+    .stage.is-ok { border-color:#2ea043; }
+    .stage.is-ok .stage-badge { color:#56d364; }
+    .stage.is-warn { border-color:#f0a830; }
+    .stage.is-warn .stage-badge { color:#f0a830; }
+    .stage.is-fail { border-color:#f85149; }
+    .stage.is-fail .stage-badge { color:#ff7b72; }
+    .cte-field { margin-bottom:14px; }
+    .cte-field label { display:block; font-size:0.9rem; color:#c8d6e2; margin-bottom:6px; }
+    .cte-field input, .cte-field textarea {
+      width:100%; box-sizing:border-box; background:#0d141b; color:#eef3f7;
+      border:1px solid #263645; border-radius:6px; padding:10px; font-family:inherit;
+    }
+    .cte-field textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.88rem; }
+    pre.cte-out {
+      background:#090e13; color:#d8e6f2; border:1px solid #263645; border-radius:8px;
+      padding:14px; margin-top:16px; overflow:auto; font-size:0.85rem; line-height:1.45;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="tag">SZ // 00 — Micro-label</div>
-      <img src="1797754275402.jpg" alt="Logo Sector Zero Press" style="width:96px;height:96px;border-radius:12px;object-fit:cover;margin-bottom:12px;" />
       <h1>Sector Zero Press</h1>
       <p>Jeux HTML, micro-SF et fanzines d’enquête — par Ouiam Benali.</p>
     </header>
+
     <main class="grid">
-              <article class="carte">
-          <div class="balise">SZ-001</div>
-          <h2>Neon Drift</h2>
-          <p>Arcade spatiale rétro-futuriste, 15 niveaux et boss.</p>
-          <a class="btn" href="https://met-aii.itch.io/neondrift" target="_blank" rel="noopener noreferrer">Voir sur itch.io</a>
-        </article>
-        <article class="carte">
-          <div class="balise">SZ-002</div>
-          <h2>Attrape-Étoiles</h2>
-          <p>Mini-jeu navigateur en anglais, 8 niveaux de difficulté.</p>
-          <a class="btn" href="https://itch.io" target="_blank" rel="noopener noreferrer">Voir sur itch.io</a>
-        </article>
-        <article class="carte">
-          <div class="balise">SZ-003</div>
-          <h2>Journal ETO de la génération 0</h2>
-          <p>Fanzine d'enquête interactive en 12 chapitres (édition standard 8,99 $)</p>
-          <a class="btn" href="https://itch.io" target="_blank" rel="noopener noreferrer">Voir sur itch.io</a>
-        </article>
+      <article class="card">
+        <div class="tag">SZ-001</div>
+        <h2>Neon Drift</h2>
+        <p>Arcade spatiale rétro-futuriste, 15 niveaux et boss.</p>
+        <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
+      </article>
+      <article class="card">
+        <div class="tag">SZ-002</div>
+        <h2>Attrape-Étoiles (Star Catcher)</h2>
+        <p>Mini-jeu navigateur en anglais, 8 niveaux de difficulté.</p>
+        <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
+      </article>
+      <article class="card">
+        <div class="tag">SZ-003</div>
+        <h2>Gen 0 ETO LOG</h2>
+        <p>Fanzine d’enquête interactif en 12 chapitres (édition standard $8.99).</p>
+        <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
+      </article>
     </main>
+
+    <section class="cte-panel" id="cte-pipeline" aria-labelledby="cte-title">
+      <div class="tag">JAI // Pipeline CTE</div>
+      <h2 id="cte-title" style="margin:6px 0 6px;">Intégration de code généré (Collecte · Tri · Export)</h2>
+      <p style="margin:0;color:#b4c5d4;font-size:0.95rem;">
+        Pré-validation locale avant PR GitHub : périmètre, motifs sensibles, empreinte SHA-256 et trailers de commit.
+      </p>
+
+      <div class="cte-stages">
+        <div class="stage" id="stage-c">
+          <div class="stage-badge">C — Collecte</div>
+          <div style="font-size:0.9rem;margin-top:4px;">Périmètre & métadonnées</div>
+        </div>
+        <div class="stage" id="stage-t">
+          <div class="stage-badge">T — Tri</div>
+          <div style="font-size:0.9rem;margin-top:4px;">Secrets, risques & SHA-256</div>
+        </div>
+        <div class="stage" id="stage-e">
+          <div class="stage-badge">E — Export</div>
+          <div style="font-size:0.9rem;margin-top:4px;">Trailers Git & JSON d’audit</div>
+        </div>
+      </div>
+
+      <div class="cte-field">
+        <label for="cte-model">Modèle IA</label>
+        <input id="cte-model" type="text" value="gemini" />
+      </div>
+
+      <div class="cte-field">
+        <label for="cte-files">Fichiers ciblés (un par ligne)</label>
+        <textarea id="cte-files" rows="3">src/neon-drift-patch.js
+Accueil .html</textarea>
+      </div>
+
+      <div class="cte-field">
+        <label for="cte-patch">Code ou diff généré</label>
+        <textarea id="cte-patch" rows="6" placeholder="// Collez ici le patch ou extrait JS à auditer..."></textarea>
+      </div>
+
+      <div>
+        <button class="btn" id="cte-run" type="button">Exécuter la pipeline CTE</button>
+        <button class="btn btn-ghost" id="cte-export" type="button" disabled>Télécharger audit JSON</button>
+      </div>
+
+      <pre class="cte-out" id="cte-output">En attente d’exécution…</pre>
+    </section>
+
     <footer>
       Contact : oui.benali@gmail.com — Catalogue évolutif (SZ-004 en préparation).
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const DENY_PREFIXES = [".github/workflows/", "infra/", "migrations/", "secrets/"];
+      const SECRET_RULES = [
+        /AKIA[0-9A-Z]{16}/,
+        /AIza[0-9A-Za-z\-_]{35}/,
+        /-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----/,
+        /(api[_-]?key|secret|token)\s*[:=]\s*["'][^"']{8,}["']/i
+      ];
+      const RISK_RULES = [/\beval\s*\(/, /\bnew Function\s*\(/, /document\.write\s*\(/];
+
+      let lastAudit = null;
+
+      const setStage = (id, state, label) => {
+        const el = document.getElementById(id);
+        el.className = "stage " + (state ? "is-" + state : "");
+        if (label) el.querySelector(".stage-badge").textContent = label;
+      };
+
+      async function sha256Hex(input) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      async function runCtePipeline() {
+        const model = document.getElementById("cte-model").value.trim() || "unknown";
+        const files = document.getElementById("cte-files").value
+          .split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        const patch = document.getElementById("cte-patch").value;
+
+        // C — Collecte
+        const blockedFiles = files.filter((f) => DENY_PREFIXES.some((p) => f.startsWith(p)));
+        setStage("stage-c", blockedFiles.length ? "fail" : "ok",
+          blockedFiles.length ? "C — Bloqué" : "C — Collecte OK");
+
+        // T — Tri
+        const secretHits = SECRET_RULES.filter((r) => r.test(patch)).map((r) => r.source);
+        const riskHits = RISK_RULES.filter((r) => r.test(patch)).map((r) => r.source);
+        const hash = await sha256Hex(`${model}\n${files.join(",")}\n${patch}`);
+        const triageOk = blockedFiles.length === 0 && secretHits.length === 0;
+        setStage("stage-t", !triageOk ? "fail" : (riskHits.length ? "warn" : "ok"),
+          !triageOk ? "T — Rejeté" : (riskHits.length ? "T — Alertes" : "T — Tri OK"));
+
+        // E — Export
+        const trailers = [
+          "AI-Generated: true",
+          `AI-Model: ${model}`,
+          `AI-Prompt-Hash: ${hash.slice(0, 16)}`,
+          `AI-CTE-Status: ${triageOk ? "READY_FOR_PR" : "BLOCKED"}`
+        ].join("\n");
+
+        lastAudit = {
+          project: "Sector Zero Press",
+          pipeline: "CTE",
+          timestamp: new Date().toISOString(),
+          status: triageOk ? "READY_FOR_PR" : "BLOCKED",
+          model,
+          files,
+          blockedFiles,
+          secretHits,
+          riskWarnings: riskHits,
+          sha256: hash,
+          commitTrailers: trailers
+        };
+
+        setStage("stage-e", triageOk ? "ok" : "warn", "E — Export prêt");
+        document.getElementById("cte-export").disabled = false;
+        document.getElementById("cte-output").textContent =
+          JSON.stringify(lastAudit, null, 2) + "\n\n--- Commit Trailers ---\n" + trailers;
+      }
+
+      document.getElementById("cte-run").addEventListener("click", runCtePipeline);
+      document.getElementById("cte-export").addEventListener("click", () => {
+        if (!lastAudit) return;
+        const blob = new Blob([JSON.stringify(lastAudit, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `cte-audit-${lastAudit.sha256.slice(0, 8)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
 </body>
 </html>
