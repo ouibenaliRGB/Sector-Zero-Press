@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sector Zero Press — Jeux HTML & Fanzines</title>
   <style>
-    body { margin:0; font-family: system-ui, sans-serif; background:#0d141b; color:#eef3f7; }
+    body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
     .wrap { max-width:920px; margin:0 auto; padding:40px 20px; }
     header { border-bottom:1px solid #263645; padding-bottom:24px; margin-bottom:32px; }
     .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
-    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
     .card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; }
     .card h2 { margin:6px 0 8px; font-size:1.2rem; }
     .btn { display:inline-block; margin-top:12px; padding:10px 14px; background:#f0a830; color:#0d141b; text-decoration:none; border-radius:6px; font-weight:600; }
+    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; }
+    .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
     footer { margin-top:40px; font-size:0.9rem; color:#9fb0bf; }
   </style>
 </head>
@@ -21,30 +23,40 @@
     <header>
       <div class="tag">SZ // 00 — Micro-label</div>
       <h1>Sector Zero Press</h1>
-      <p>Games by Met-AII for Sector Zero press.</p>
+      <p>Jeux de Met-AII pour Sector Zero Press.</p>
     </header>
     <main class="grid">
       <article class="card">
         <div class="tag">SZ-001</div>
         <h2>Neon Drift</h2>
         <p>Arcade spatiale rétro-futuriste, 15 niveaux et boss.</p>
-        <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
+        <a class="btn" href="https://met-aii.itch.io/neondrift" target="_blank" rel="noopener">Voir sur itch.io</a>
       </article>
       <article class="card">
         <div class="tag">SZ-002</div>
-        <h2>Attrape-Étoiles (Star Catcher)</h2>
+        <h2>Attrape-Étoiles</h2>
         <p>Mini-jeu navigateur en anglais, 8 niveaux de difficulté.</p>
         <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
       </article>
       <article class="card">
         <div class="tag">SZ-003</div>
-        <h2>Gen 0 ETO LOG</h2>
-        <p>Fanzine d’enquête interactif en 12 chapitres (édition standard $8.99).</p>
+        <h2>Journal ETO de la génération 0</h2>
+        <p>Fanzine d’enquête interactif en 12 chapitres (édition standard 8,99 $).</p>
         <a class="btn" href="https://itch.io" target="_blank" rel="noopener">Voir sur itch.io</a>
       </article>
     </main>
+
+    <section id="jouer-neon-drift" class="card" style="margin-top:24px;">
+      <div class="tag">SZ-001 // Lecture directe</div>
+      <h2>Jouer à Neon Drift</h2>
+      <p>Version navigateur intégrée depuis itch.io.</p>
+      <div class="embed-wrap">
+        <iframe frameborder="0" src="https://itch.io/embed-upload/21631416?color=333333" allowfullscreen="" width="960" height="660"><a href="https://met-aii.itch.io/neondrift">Play Neon Drift on itch.io</a></iframe>
+      </div>
+    </section>
+
     <footer>
-      Contact : Met-AII
+      Contact : oui.benali@gmail.com — Catalogue évolutif.
     </footer>
   </div>
 </body>
