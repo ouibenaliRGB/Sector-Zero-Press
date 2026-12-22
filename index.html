@@ -6,223 +6,122 @@
   <title>Sector Zero Press — Jeux HTML & Fanzines</title>
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
-    .wrap { max-width:920px; margin:0 auto; padding:40px 20px; }
+    .wrap { max-width:980px; margin:0 auto; padding:40px 20px; }
     header { border-bottom:1px solid #263645; padding-bottom:24px; margin-bottom:32px; }
     .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
-    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
-    .card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; }
-    .card h2 { margin:6px 0 8px; font-size:1.2rem; }
-    .btn { display:inline-block; margin-top:12px; padding:10px 14px; background:#f0a830; color:#0d141b; text-decoration:none; border-radius:6px; font-weight:600; }
-    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; }
+    .game-card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; margin-top:24px; }
+    .game-card h2 { margin:6px 0 8px; font-size:1.25rem; }
+    .patch-bar {
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      background:#2b1d0b; border:1px solid #f0a830; color:#fde6b8;
+      padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.92rem;
+    }
+    .patch-bar button, .patch-bar a {
+      padding:6px 12px; border-radius:6px; font-weight:600; text-decoration:none; cursor:pointer; border:0;
+    }
+    .btn-patch { background:#f0a830; color:#0d141b; }
+    .btn-itch { background:#263645; color:#eef3f7; }
+    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:#0b1117; }
     .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
-    footer { margin-top:40px; font-size:0.9rem; color:#9fb0bf; }
+    footer { margin-top:40px; font-size:0.9rem; color:#9fb0bf; border-top:1px solid #263645; padding-top:20px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapport de Veille Lead R</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 32px 16px; line-height: 1.6; }
-        .container { max-width: 820px; margin: 0 auto; }
-        header { margin-bottom: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
-        header h1 { margin: 0 0 6px; font-size: 26px; }
-        header p { margin: 0; color: #64748b; font-size: 13px; }
-        .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
-        .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #64748b; margin-bottom: 10px; }
-        .badge { background: #6366f1; color: #fff; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 11px; }
-        h2 { margin: 0 0 10px; font-size: 18px; }
-        h2 a { color: inherit; text-decoration: none; }
-        h2 a:hover { color: #6366f1; }
-        .content { font-size: 14px; color: #334155; }
-        .footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
-        .read-more { color: #6366f1; font-size: 13px; font-weight: 600; text-decoration: none; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <header>
-            <h1>Rapport de Veille Lead R</h1>
-            <p>Généré avec Lead R le 22/12/2026 • 3 article(s)</p>
-        </header>
-        <Techblq>Enter Zone A IP INDIC CC / Openai Tes.</Techblq>
-        <article class="card">
-            <div class="meta">
-                <span class="badge">Tech</span>
-                <span>TechPulse FR • 22 déc. 2026</span>
-            </div>
-            <h2><a href="https://techpulse.example.fr/veille-html-2026" target="_blank" rel="noopener">Automatiser sa veille HTML avec des flux RSS structurés en 2026</a></h2>
-            <div class="content"><p>La veille automatisée reste un pilier de la productivité digitale. Grâce à des parseurs modernes, chaque flux <strong>RSS, Atom ou HTML</strong> peut être nettoyé, catégorisé puis compilé dans une page statique élégante.</p><ul><li>Gain de temps sur la curation</li><li>Format HTML portable sans dépendance</li><li>Archivage simplifié</li></ul></div>
-            <div class="footer">
-                <a class="read-more" href="https://techpulse.example.fr/veille-html-2026" target="_blank" rel="noopener">Consulter la source →</a>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="meta">
-                <span class="badge">Leads</span>
-                <span>Radar Leads B2B • 21 déc. 2026</span>
-            </div>
-            <h2><a href="https://leads-radar.example.fr/signaux-saas" target="_blank" rel="noopener">12 signaux d’affaires détectés sur le secteur SaaS français</a></h2>
-            <div class="content"><p>Notre flux de détection a isolé <strong>12 opportunités qualifiées</strong> cette semaine. Les entreprises en hyper-croissance recherchent principalement des solutions d’automatisation marketing et de data enrichment.</p></div>
-            <div class="footer">
-                <a class="read-more" href="https://leads-radar.example.fr/signaux-saas" target="_blank" rel="noopener">Consulter la source →</a>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="meta">
-                <span class="badge">E-commerce</span>
-                <span>E-com Insights • 20 déc. 2026</span>
-            </div>
-            <h2><a href="https://ecom-insights.example.fr/fiches-produits" target="_blank" rel="noopener">Optimiser ses fiches produits via l’extraction de données concurrentielles</a></h2>
-            <div class="content"><p>Le suivi régulier des flux catalogue permet d’ajuster rapidement son positionnement. L’export au format <em>HTML propre</em> facilite le partage hebdomadaire avec les équipes merchandising.</p></div>
-            <div class="footer">
-                <a class="read-more" href="https://ecom-insights.example.fr/fiches-produits" target="_blank" rel="noopener">Consulter la source →</a>
-            </div>
-        </article>
-    </div>
-</body>
-</html>
       <div class="tag">SZ // 00 — Micro-label</div>
       <h1>Sector Zero Press</h1>
       <p>Jeux de Met-AII pour Sector Zero Press.</p>
     </header>
-        </main>
-    <section id="jouer-neon-drift" class="card" style="margin-top:24px;">
-      <div class="tag">SZ-001 // Lecture directe</div>
-      <h2>Jouer à Neon Drift</h2>
-      <p>Version navigateur intégrée depuis itch.io (plein écran disponible).</p>
-      <div style="position:relative; width:100%; overflow:hidden; border-radius:8px;">
-        <iframe
-          frameborder="0"
-          src="https://itch.io/embed-upload/21631416?color=333333"
-          allowfullscreen=""
-          width="960"
-          height="660"
-          style="max-width:100%; display:block; margin:0 auto;"
-        ><a href="https://met-aii.itch.io/neondrift">Play Neon Drift on itch.io</a></iframe>
-      </div>
-    </section>
-    <footer
+
+    <main>
+      <section class="game-card" data-game="ctrl-c-ctrl-s" data-embed="21699491" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-003 // Lecture directe</div>
+        <h2>CTRL+C / CTRL+S : Panique au bureau !</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21699491?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section class="game-card" data-game="attrape-etoiles" data-embed="21630853" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-002 // Lecture directe</div>
+        <h2>Attrape-Étoiles</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21630853?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section id="jouer-neon-drift" class="game-card" data-game="neon-drift" data-embed="21631416" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-001 // Lecture directe</div>
+        <h2>Neon Drift</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="960" height="660"
+            src="https://itch.io/embed-upload/21631416?color=333333"></iframe>
+        </div>
+      </section>
+    </main>
+
     <footer>
       Contact : oui.benali@gmail.com — Catalogue évolutif.
     </footer>
-    <!-- Lead R Silent Footer Patch -->
-<script>
-(function() {
-  'use strict';
-  const KEY = 'lead_r_silent_store';
-
-  const load = () => {
-    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
-    catch { return []; }
-  };
-
-  const save = (data) => {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  };
-
-  const addFeed = (rawOrUrl, title = 'Flux récolté', category = 'Général') => {
-    const list = load();
-    const item = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      date: new Date().toISOString(),
-      title: String(title),
-      category: String(category),
-      content: String(rawOrUrl),
-      status: 'Nouveau'
-    };
-    list.unshift(item);
-    save(list);
-    return item;
-  };
-
-  const exportHTML = (download = true) => {
-    const items = load();
-    const rows = items.map(i => `
-      <article style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:#fff;">
-        <div style="font-size:12px;color:#64748b;">${i.category} • ${new Date(i.date).toLocaleString('fr-FR')} • ${i.status}</div>
-        <h3 style="margin:6px 0;color:#0f172a;">${i.title.replace(/</g,'&lt;')}</h3>
-        <div style="font-size:14px;color:#334155;word-break:break-word;">${i.content}</div>
-      </article>`).join('');
-
-    const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Export Lead R</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;background:#f8fafc;">
-  <h1 style="color:#0f172a;">Flux récoltés — Lead R (${items.length})</h1>
-  ${rows || '<p>Aucun flux enregistré.</p>'}
-</body></html>`;
-
-    if (download) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
-      a.download = `lead-r-export-${new Date().toISOString().slice(0,10)}.html`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-    return html;
-  };
-
-  let modal = null;
-  const togglePanel = () => {
-    if (modal) { modal.remove(); modal = null; return; }
-    const items = load();
-    modal = document.createElement('div');
-    modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.75);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;';
-    modal.innerHTML = `
-      <div style="background:#0f172a;color:#f8fafc;width:92%;max-width:560px;border-radius:12px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid #334155;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <strong style="font-size:16px;">Lead R — Stockage silencieux (${items.length})</strong>
-          <button id="lr-close" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">&times;</button>
-        </div>
-        <textarea id="lr-input" placeholder="Collez une URL, un flux RSS/HTML ou une note..." style="width:100%;height:90px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px;box-sizing:border-box;resize:vertical;margin-bottom:10px;"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="lr-add" style="background:#3b82f6;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Enregistrer</button>
-          <button id="lr-export" style="background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Exporter HTML</button>
-          <button id="lr-clear" style="background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;margin-left:auto;">Vider</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-
-    modal.querySelector('#lr-close').onclick = togglePanel;
-    modal.querySelector('#lr-add').onclick = () => {
-      const val = modal.querySelector('#lr-input').value.trim();
-      if (!val) return;
-      addFeed(val, 'Ajout manuel');
-      togglePanel();
-      togglePanel();
-    };
-    modal.querySelector('#lr-export').onclick = () => exportHTML(true);
-    modal.querySelector('#lr-clear').onclick = () => {
-      if (confirm('Vider tout le stockage Lead R ?')) { save([]); togglePanel(); togglePanel(); }
-    };
-  };
-
-  window.LeadR = {
-    open: togglePanel,
-    list: load,
-    addFeed,
-    exportHTML,
-    clear: () => save([])
-  };
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
-      e.preventDefault();
-      togglePanel();
-    } else if (e.key === 'Escape' && modal) {
-      togglePanel();
-    }
-  });
-})();
-</script>
-<!-- /Lead R Silent Footer Patch -->
-
   </div>
+
+  <script>
+    const VERSIONS_URL = "https://votresite.com/patch/versions.json";
+
+    async function initItchPatcher() {
+      let manifest;
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifest = await res.json();
+      } catch (err) {
+        console.warn("Patcher : impossible de lire versions.json", err);
+        return;
+      }
+
+      document.querySelectorAll(".game-card").forEach((card) => {
+        const key = card.dataset.game;
+        const embedId = card.dataset.embed;
+        const color = card.dataset.color || "333333";
+        const localVersion = card.dataset.localVersion;
+        const remote = manifest[key];
+        const iframe = card.querySelector("iframe");
+        const bar = card.querySelector(".patch-bar");
+
+        if (!remote || !iframe) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length
+          ? ` — ${remote.notes.join(" • ")}`
+          : "";
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
+        `;
+
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initItchPatcher);
+  </script>
 </body>
 </html>
