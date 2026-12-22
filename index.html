@@ -23,6 +23,10 @@
     .btn-itch { background:#263645; color:#eef3f7; }
     .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:#0b1117; }
     .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
+    .newsletter-card { text-align:center; }
+    .newsletter-card p { color:#9fb0bf; font-size:0.95rem; margin-bottom:16px; }
+    .newsletter-frame { max-width:540px; margin:0 auto; overflow:hidden; border-radius:8px; }
+    .newsletter-frame iframe { display:block; margin:0 auto; max-width:100%; }
     footer { margin-top:40px; font-size:0.9rem; color:#9fb0bf; border-top:1px solid #263645; padding-top:20px; }
   </style>
 </head>
@@ -64,6 +68,21 @@
             src="https://itch.io/embed-upload/21631416?color=333333"></iframe>
         </div>
       </section>
+
+      <section id="alertes-patchs" class="game-card newsletter-card">
+        <div class="tag">SZ // Alertes Patchs</div>
+        <h2>Être prévenu des mises à jour</h2>
+        <p>Inscrivez-vous pour recevoir un e-mail lors d'un nouveau patch ou d'un nouveau jeu HTML.</p>
+        <div class="newsletter-frame">
+          <iframe
+            width="540"
+            height="305"
+            src="https://3e020571.sibforms.com/v2/serve/MUIFAHMEjvSY7r67O7MX2u-Rpxqpgg6txBQcPf3d18q40eGLenbQjNEdTjcVAyITy34xqYQpzmPKQIFzjxIPM9I10V6o9YEJP7AmPQQZH44EurxhMPcft9zakuAulYcdrff1l5S00tKoZeMmY3BHAkIZUG578du6xOTxmypNGg4wF4007ci0-y4vPZeDq8hSZx9DIKxI-zJo8DnF"
+            frameborder="0"
+            scrolling="auto"
+            allowfullscreen></iframe>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -85,7 +104,7 @@
         return;
       }
 
-      document.querySelectorAll(".game-card").forEach((card) => {
+      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
         const key = card.dataset.game;
         const embedId = card.dataset.embed;
         const color = card.dataset.color || "333333";
