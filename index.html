@@ -49,7 +49,23 @@
       margin-top:10px; font-size:0.82rem; color:#9fb0bf; cursor:pointer;
     }
     .signup-status { margin-top:10px; font-size:0.88rem; color:#fde6b8; min-height:1.2em; }
+    .legal-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
+    .legal-links button {
+      background:none; border:0; padding:0; color:#f0a830;
+      font-size:0.88rem; text-decoration:underline; cursor:pointer;
+    }
+    .legal-box {
+      background:#14202b; border:1px solid #263645; border-radius:10px;
+      padding:18px; margin-bottom:18px; color:#d7e2ec; font-size:0.88rem; line-height:1.55;
+    }
+    .legal-box h3 { margin:0 0 8px; color:#eef3f7; font-size:1rem; }
+    .legal-close {
+      margin-top:10px; padding:6px 12px; border-radius:6px; border:0;
+      background:#263645; color:#eef3f7; cursor:pointer; font-weight:600;
+    }
     .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+
+    /* Adaptez les couleurs des formulaires Mailjet / Brevo si besoin */
   </style>
 </head>
 <body>
@@ -117,14 +133,25 @@
           </div>
           <label class="consent-label">
             <input id="signup-consent" type="checkbox" required />
-            <span>J'accepte de recevoir les alertes de patchs Sector Zero Press (désinscription à tout moment).</span>
+            <span>
+              J'accepte que mon adresse e-mail soit utilisée pour recevoir les alertes de patchs Sector Zero Press
+              (désinscription en 1 clic dans chaque e-mail).
+            </span>
           </label>
           <div class="signup-status" id="signup-status" role="status" aria-live="polite"></div>
         </form>
       </div>
 
+      <nav class="legal-links" aria-label="Informations légales">
+        <button type="button" data-legal="mentions">Mentions légales</button>
+        <button type="button" data-legal="confidentialite">Politique de confidentialité (RGPD)</button>
+        <button type="button" data-legal="cookies">Cookies &amp; embeds tiers</button>
+      </nav>
+
+      <div id="legal-panel" class="legal-box" hidden></div>
+
       <div class="footer-meta">
-        <span>Contact : oui.benali@gmail.com</span>
+        <span>Éditeur : Sector Zero Press — Contact : oui.benali@gmail.com</span>
         <span>Catalogue évolutif — 0press.com</span>
       </div>
     </footer>
@@ -132,6 +159,34 @@
 
   <script>
     const VERSIONS_URL = "https://votresite.com/patch/versions.json";
+
+    const LEGAL_CONTENT = {
+      mentions: {
+        title: "Mentions légales",
+        html: `
+          <p><strong>Éditeur :</strong> Sector Zero Press (publication de Met-AII) — Contact : <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a>.</p>
+          <p><strong>Adresse de publication :</strong> À compléter avec votre adresse postale professionnelle ou de domiciliation (requis pour l'éditeur).</p>
+          <p><strong>Hébergement :</strong> À compléter avec la dénomination sociale, l'adresse et les coordonnées de votre hébergeur web (ex. GitHub, Inc. / hébergeur de 0press.com).</p>
+        `
+      },
+      confidentialite: {
+        title: "Politique de confidentialité (RGPD)",
+        html: `
+          <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
+          <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions et envois via votre prestataire d'e-mailing (Brevo ou Mailjet, selon configuration active).</p>
+          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
+          <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
+        `
+      },
+      cookies: {
+        title: "Cookies & embeds tiers",
+        html: `
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du lancement d'un jeu).</p>
+          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire pour éviter l'affichage d'anciens caches.</p>
+        `
+      }
+    };
 
     async function initItchPatcher() {
       let manifest;
@@ -200,7 +255,6 @@
           return;
         }
 
-        // Tant que action="#" n'est pas relié à Mailjet/Brevo, évite un rechargement inutile
         if (form.getAttribute("action") === "#") {
           e.preventDefault();
           statusEl.textContent = "Formulaire prêt : reliez l'action à votre widget Mailjet ou Brevo pour enregistrer l'adresse.";
@@ -208,7 +262,7 @@
         }
 
         try {
-          const res = await fetch(form.action, {
+          await fetch(form.action, {
             method: form.method || "POST",
             mode: "no-cors",
             body: new URLSearchParams(new FormData(form))
@@ -222,9 +276,31 @@
       });
     }
 
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `
+            <h3>${item.title}</h3>
+            ${item.html}
+            <button type="button" class="legal-close" id="close-legal">Fermer</button>
+          `;
+          panel.querySelector("#close-legal").addEventListener("click", () => {
+            panel.hidden = true;
+          });
+        });
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       initItchPatcher();
       initFooterSignup();
+      initLegalPanel();
     });
   </script>
 </body>
