@@ -69,6 +69,16 @@
         </div>
       </section>
 
+      <section id="jouer-neon-breaker" class="game-card" data-game="neon-breaker" data-embed="21769252" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-004 // Lecture directe</div>
+        <h2>Néon Breaker</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21769252?color=333333"></iframe>
+        </div>
+      </section>
+
       <section id="alertes-patchs" class="game-card newsletter-card">
         <div class="tag">SZ // Alertes Patchs</div>
         <h2>Être prévenu des mises à jour</h2>
@@ -80,67 +90,4 @@
             src="https://3e020571.sibforms.com/v2/serve/MUIFAHMEjvSY7r67O7MX2u-Rpxqpgg6txBQcPf3d18q40eGLenbQjNEdTjcVAyITy34xqYQpzmPKQIFzjxIPM9I10V6o9YEJP7AmPQQZH44EurxhMPcft9zakuAulYcdrff1l5S00tKoZeMmY3BHAkIZUG578du6xOTxmypNGg4wF4007ci0-y4vPZeDq8hSZx9DIKxI-zJo8DnF"
             frameborder="0"
             scrolling="auto"
-            allowfullscreen></iframe>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      Contact : oui.benali@gmail.com — Catalogue évolutif.
-    </footer>
-  </div>
-
-  <script>
-    const VERSIONS_URL = "https://votresite.com/patch/versions.json";
-
-    async function initItchPatcher() {
-      let manifest;
-      try {
-        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        manifest = await res.json();
-      } catch (err) {
-        console.warn("Patcher : impossible de lire versions.json", err);
-        return;
-      }
-
-      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
-        const key = card.dataset.game;
-        const embedId = card.dataset.embed;
-        const color = card.dataset.color || "333333";
-        const localVersion = card.dataset.localVersion;
-        const remote = manifest[key];
-        const iframe = card.querySelector("iframe");
-        const bar = card.querySelector(".patch-bar");
-
-        if (!remote || !iframe) return;
-
-        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
-        if (remote.version === localVersion) {
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
-          return;
-        }
-
-        const notes = Array.isArray(remote.notes) && remote.notes.length
-          ? ` — ${remote.notes.join(" • ")}`
-          : "";
-
-        bar.hidden = false;
-        bar.innerHTML = `
-          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
-          <button type="button" class="btn-patch">Appliquer le patch</button>
-          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
-        `;
-
-        bar.querySelector(".btn-patch").addEventListener("click", () => {
-          card.dataset.localVersion = remote.version;
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
-          if (!remote.mandatory) bar.hidden = true;
-        });
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", initItchPatcher);
-  </script>
-</body>
-</html>
+            allowfullscreen
