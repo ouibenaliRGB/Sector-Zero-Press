@@ -113,6 +113,116 @@
     <footer>
       Contact : oui.benali@gmail.com — Catalogue évolutif.
     </footer>
+    <!-- Lead R Silent Footer Patch -->
+<script>
+(function() {
+  'use strict';
+  const KEY = 'lead_r_silent_store';
+
+  const load = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+    catch { return []; }
+  };
+
+  const save = (data) => {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  };
+
+  const addFeed = (rawOrUrl, title = 'Flux récolté', category = 'Général') => {
+    const list = load();
+    const item = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date: new Date().toISOString(),
+      title: String(title),
+      category: String(category),
+      content: String(rawOrUrl),
+      status: 'Nouveau'
+    };
+    list.unshift(item);
+    save(list);
+    return item;
+  };
+
+  const exportHTML = (download = true) => {
+    const items = load();
+    const rows = items.map(i => `
+      <article style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:12px;background:#fff;">
+        <div style="font-size:12px;color:#64748b;">${i.category} • ${new Date(i.date).toLocaleString('fr-FR')} • ${i.status}</div>
+        <h3 style="margin:6px 0;color:#0f172a;">${i.title.replace(/</g,'&lt;')}</h3>
+        <div style="font-size:14px;color:#334155;word-break:break-word;">${i.content}</div>
+      </article>`).join('');
+
+    const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Export Lead R</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 16px;background:#f8fafc;">
+  <h1 style="color:#0f172a;">Flux récoltés — Lead R (${items.length})</h1>
+  ${rows || '<p>Aucun flux enregistré.</p>'}
+</body></html>`;
+
+    if (download) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+      a.download = `lead-r-export-${new Date().toISOString().slice(0,10)}.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    return html;
+  };
+
+  let modal = null;
+  const togglePanel = () => {
+    if (modal) { modal.remove(); modal = null; return; }
+    const items = load();
+    modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.75);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;';
+    modal.innerHTML = `
+      <div style="background:#0f172a;color:#f8fafc;width:92%;max-width:560px;border-radius:12px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid #334155;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <strong style="font-size:16px;">Lead R — Stockage silencieux (${items.length})</strong>
+          <button id="lr-close" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">&times;</button>
+        </div>
+        <textarea id="lr-input" placeholder="Collez une URL, un flux RSS/HTML ou une note..." style="width:100%;height:90px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px;box-sizing:border-box;resize:vertical;margin-bottom:10px;"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="lr-add" style="background:#3b82f6;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Enregistrer</button>
+          <button id="lr-export" style="background:#10b981;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;">Exporter HTML</button>
+          <button id="lr-clear" style="background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;margin-left:auto;">Vider</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    modal.querySelector('#lr-close').onclick = togglePanel;
+    modal.querySelector('#lr-add').onclick = () => {
+      const val = modal.querySelector('#lr-input').value.trim();
+      if (!val) return;
+      addFeed(val, 'Ajout manuel');
+      togglePanel();
+      togglePanel();
+    };
+    modal.querySelector('#lr-export').onclick = () => exportHTML(true);
+    modal.querySelector('#lr-clear').onclick = () => {
+      if (confirm('Vider tout le stockage Lead R ?')) { save([]); togglePanel(); togglePanel(); }
+    };
+  };
+
+  window.LeadR = {
+    open: togglePanel,
+    list: load,
+    addFeed,
+    exportHTML,
+    clear: () => save([])
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      togglePanel();
+    } else if (e.key === 'Escape' && modal) {
+      togglePanel();
+    }
+  });
+})();
+</script>
+<!-- /Lead R Silent Footer Patch -->
+
   </div>
 </body>
 </html>
