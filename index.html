@@ -93,4 +93,224 @@
         <h2>CTRL+C / CTRL+S : Panique au bureau !</h2>
         <div class="patch-bar" hidden></div>
         <div class="embed-wrap">
-          <iframe frameborder
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21699491?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section class="game-card" data-game="attrape-etoiles" data-embed="21630853" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-002 // Lecture directe</div>
+        <h2>Attrape-Étoiles</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21630853?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section id="jouer-neon-drift" class="game-card" data-game="neon-drift" data-embed="21631416" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-001 // Lecture directe</div>
+        <h2>Neon Drift</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="960" height="660"
+            src="https://itch.io/embed-upload/21631416?color=333333"></iframe>
+        </div>
+      </section>
+
+      <section id="jouer-neon-breaker" class="game-card" data-game="neon-breaker" data-embed="21769252" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-004 // Lecture directe</div>
+        <h2>Néon Breaker</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21769252?color=333333"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-signup" id="alertes-patchs">
+        <div class="tag">SZ // Alertes Patchs</div>
+        <h2>Recevoir les notes de mise à jour</h2>
+        <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
+
+        <form id="patch-signup-form"
+          action="https://script.google.com/macros/s/AKfycbw60r_IcwtTAmQC0htcj9vd3MX9j_1TKV9D0VVr8Bi0Ywmc6w4k7xyU5nFWNxAsmTOK1w/exec"
+          method="post" novalidate>
+          <div class="signup-row">
+            <input id="signup-email" name="email" type="email" required autocomplete="email"
+              placeholder="votre@adresse.fr" aria-label="Adresse e-mail" />
+            <button type="submit">S'inscrire</button>
+          </div>
+          <label class="consent-label">
+            <input id="signup-consent" type="checkbox" required />
+            <span>
+              J'accepte que mon adresse e-mail soit utilisée pour recevoir les alertes de patchs Sector Zero Press
+              (désinscription en 1 clic dans chaque e-mail).
+            </span>
+          </label>
+          <div class="signup-status" id="signup-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <nav class="legal-links" aria-label="Informations légales">
+        <button type="button" data-legal="mentions">Mentions légales</button>
+        <button type="button" data-legal="confidentialite">Politique de confidentialité (RGPD)</button>
+        <button type="button" data-legal="cookies">Cookies &amp; embeds tiers</button>
+      </nav>
+
+      <div id="legal-panel" class="legal-box" hidden></div>
+
+      <div class="footer-meta">
+        <span>Éditeur : Sector Zero Press — Contact : oui.benali@gmail.com</span>
+        <span>Catalogue évolutif — sector0press.com</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
+
+    const LEGAL_CONTENT = {
+      mentions: {
+        title: "Mentions légales",
+        html: `
+          <p><strong>Éditeur :</strong> Sector Zero Press (publication de Met-AII) — Contact : <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a>.</p>
+          <p><strong>Adresse de publication :</strong> 69400 Limas, France.</p>
+          <p><strong>Hébergement :</strong> GitHub, Inc. — Domaine sector0press.com.</p>
+        `
+      },
+      confidentialite: {
+        title: "Politique de confidentialité (RGPD)",
+        html: `
+          <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
+          <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script.</p>
+          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
+          <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
+        `
+      },
+      cookies: {
+        title: "Cookies &amp; embeds tiers",
+        html: `
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du lancement d'un jeu).</p>
+          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire pour éviter l'affichage d'anciens caches.</p>
+        `
+      }
+    };
+
+    async function initItchPatcher() {
+      let manifest;
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifest = await res.json();
+      } catch (err) {
+        console.warn("Patcher : impossible de lire versions.json", err);
+        return;
+      }
+
+      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
+        const key = card.dataset.game;
+        const embedId = card.dataset.embed;
+        const color = card.dataset.color || "333333";
+        const localVersion = card.dataset.localVersion;
+        const remote = manifest[key];
+        const iframe = card.querySelector("iframe");
+        const bar = card.querySelector(".patch-bar");
+
+        if (!remote || !iframe || !bar) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length
+          ? ` — ${remote.notes.join(" • ")}`
+          : "";
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
+        `;
+
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
+        });
+      });
+    }
+
+    function initFooterSignup() {
+      const form = document.getElementById("patch-signup-form");
+      const emailInput = document.getElementById("signup-email");
+      const consentInput = document.getElementById("signup-consent");
+      const statusEl = document.getElementById("signup-status");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
+          return;
+        }
+        if (!consentInput.checked) {
+          statusEl.textContent = "Cochez la case de consentement pour continuer.";
+          return;
+        }
+
+        statusEl.textContent = "Envoi en cours...";
+        try {
+          await fetch(form.action, {
+            method: form.method || "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({
+              email,
+              consent: "Oui",
+              source: "Site sector0press.com"
+            })
+          });
+          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
+          form.reset();
+        } catch {
+          statusEl.textContent = "Envoi impossible pour le moment.";
+        }
+      });
+    }
+
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `
+            <h3>${item.title}</h3>
+            ${item.html}
+            <button type="button" class="legal-close" id="close-legal">Fermer</button>
+          `;
+          panel.querySelector("#close-legal").addEventListener("click", () => {
+            panel.hidden = true;
+          });
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initItchPatcher();
+      initFooterSignup();
+      initLegalPanel();
+    });
+  </script>
+</body>
+</html>
