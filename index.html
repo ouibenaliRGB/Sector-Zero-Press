@@ -4,10 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sector Zero Press — Jeux HTML & Fanzines</title>
+  <link rel="icon" type="image/png" href="ressources/logo-sector-zero-press.png" />
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
     .wrap { max-width:980px; margin:0 auto; padding:40px 20px; }
     header { border-bottom:1px solid #263645; padding-bottom:24px; margin-bottom:32px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo {
+      width:56px; height:56px; object-fit:contain;
+      border-radius:8px; flex:0 0 auto; background:#14202b;
+    }
+    .brand h1 { margin:4px 0 0; font-size:1.75rem; }
+    header > p { margin:12px 0 0; color:#9fb0bf; }
     .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
     .game-card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; margin-top:24px; }
     .game-card h2 { margin:6px 0 8px; font-size:1.25rem; }
@@ -69,8 +77,13 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="tag">SZ // 00 — Micro-label</div>
-      <h1>Sector Zero Press</h1>
+      <div class="brand">
+        <img class="brand-logo" src="ressources/logo-sector-zero-press.png" alt="Logo Sector Zero Press" />
+        <div>
+          <div class="tag">SZ // 00 — Micro-label</div>
+          <h1>Sector Zero Press</h1>
+        </div>
+      </div>
       <p>Jeux de Met-AII pour Sector Zero Press.</p>
     </header>
 
@@ -205,4 +218,99 @@
         const localVersion = card.dataset.localVersion;
         const remote = manifest[key];
         const iframe = card.querySelector("iframe");
-        const bar
+        const bar = card.querySelector(".patch-bar");
+
+        if (!remote || !iframe || !bar) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length
+          ? ` — ${remote.notes.join(" • ")}`
+          : "";
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
+        `;
+
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
+        });
+      });
+    }
+
+    function initFooterSignup() {
+      const form = document.getElementById("patch-signup-form");
+      const emailInput = document.getElementById("signup-email");
+      const consentInput = document.getElementById("signup-consent");
+      const statusEl = document.getElementById("signup-status");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
+          return;
+        }
+        if (!consentInput.checked) {
+          statusEl.textContent = "Cochez la case de consentement pour continuer.";
+          return;
+        }
+
+        statusEl.textContent = "Envoi en cours...";
+        try {
+          await fetch(form.action, {
+            method: form.method || "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({
+              email,
+              consent: "Oui",
+              source: "Site 0press.com"
+            })
+          });
+          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
+          form.reset();
+        } catch {
+          statusEl.textContent = "Envoi impossible pour le moment.";
+        }
+      });
+    }
+
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `
+            <h3>${item.title}</h3>
+            ${item.html}
+            <button type="button" class="legal-close" id="close-legal">Fermer</button>
+          `;
+          panel.querySelector("#close-legal").addEventListener("click", () => {
+            panel.hidden = true;
+          });
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initItchPatcher();
+      initFooterSignup();
+      initLegalPanel();
+    });
+  </script>
+</body>
+</html>
