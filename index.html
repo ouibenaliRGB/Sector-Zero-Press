@@ -123,7 +123,7 @@
         <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
 
         <form id="patch-signup-form"
-          action="https://script.google.com/macros/s/AKfycbzsTKWWwqJoL6kCu7LEqmMC4Yr-D-PHvBq5aDkr_-nlrPu5aDvdWIbqdp7g3x1ZEbJl/exec"
+          action="https://script.google.com/macros/s/AKfycbw60r_IcwtTAmQC0htcj9vd3MX9j_1TKV9D0VVr8Bi0Ywmc6w4k7xyU5nFWNxAsmTOK1w/exec"
           method="post" novalidate>
           <div class="signup-row">
             <input id="signup-email" name="email" type="email" required autocomplete="email"
@@ -205,99 +205,4 @@
         const localVersion = card.dataset.localVersion;
         const remote = manifest[key];
         const iframe = card.querySelector("iframe");
-        const bar = card.querySelector(".patch-bar");
-
-        if (!remote || !iframe) return;
-
-        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
-        if (remote.version === localVersion) {
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
-          return;
-        }
-
-        const notes = Array.isArray(remote.notes) && remote.notes.length
-          ? ` — ${remote.notes.join(" • ")}`
-          : "";
-
-        bar.hidden = false;
-        bar.innerHTML = `
-          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
-          <button type="button" class="btn-patch">Appliquer le patch</button>
-          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
-        `;
-
-        bar.querySelector(".btn-patch").addEventListener("click", () => {
-          card.dataset.localVersion = remote.version;
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
-          if (!remote.mandatory) bar.hidden = true;
-        });
-      });
-    }
-
-    function initFooterSignup() {
-      const form = document.getElementById("patch-signup-form");
-      const emailInput = document.getElementById("signup-email");
-      const consentInput = document.getElementById("signup-consent");
-      const statusEl = document.getElementById("signup-status");
-      if (!form) return;
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim().toLowerCase();
-        if (!email || !emailInput.checkValidity()) {
-          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
-          return;
-        }
-        if (!consentInput.checked) {
-          statusEl.textContent = "Cochez la case de consentement pour continuer.";
-          return;
-        }
-
-        statusEl.textContent = "Envoi en cours...";
-        try {
-          await fetch(form.action, {
-            method: form.method || "POST",
-            mode: "no-cors",
-            body: new URLSearchParams({
-              email,
-              consent: "Oui",
-              source: "Site 0press.com"
-            })
-          });
-          statusEl.textContent = "Inscription envoyée. Vérifiez votre boîte mail si la confirmation est active.";
-          form.reset();
-        } catch {
-          statusEl.textContent = "Envoi impossible pour le moment.";
-        }
-      });
-    }
-
-    function initLegalPanel() {
-      const panel = document.getElementById("legal-panel");
-      if (!panel) return;
-
-      document.querySelectorAll("[data-legal]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = LEGAL_CONTENT[btn.dataset.legal];
-          if (!item) return;
-          panel.hidden = false;
-          panel.innerHTML = `
-            <h3>${item.title}</h3>
-            ${item.html}
-            <button type="button" class="legal-close" id="close-legal">Fermer</button>
-          `;
-          panel.querySelector("#close-legal").addEventListener("click", () => {
-            panel.hidden = true;
-          });
-        });
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      initItchPatcher();
-      initFooterSignup();
-      initLegalPanel();
-    });
-  </script>
-</body>
-</html>
+        const bar
