@@ -64,8 +64,6 @@
       background:#263645; color:#eef3f7; cursor:pointer; font-weight:600;
     }
     .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-
-    /* Adaptez les couleurs des formulaires Mailjet / Brevo si besoin */
   </style>
 </head>
 <body>
@@ -124,8 +122,9 @@
         <h2>Recevoir les notes de mise à jour</h2>
         <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
 
-        <!-- Remplacez action="#" par l'URL de soumission de votre formulaire Mailjet/Brevo une fois généré -->
-        <form id="patch-signup-form" action="#" method="post" novalidate>
+        <form id="patch-signup-form"
+          action="https://script.google.com/macros/s/AKfycbzsTKWWwqJoL6kCu7LEqmMC4Yr-D-PHvBq5aDkr_-nlrPu5aDvdWIbqdp7g3x1ZEbJl/exec"
+          method="post" novalidate>
           <div class="signup-row">
             <input id="signup-email" name="email" type="email" required autocomplete="email"
               placeholder="votre@adresse.fr" aria-label="Adresse e-mail" />
@@ -174,7 +173,7 @@
         html: `
           <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
           <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
-          <p><strong>Sous-traitants :</strong> Gestion des inscriptions et envois via votre prestataire d'e-mailing (Brevo ou Mailjet, selon configuration active).</p>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script (ou prestataire d'e-mailing configuré).</p>
           <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
           <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
         `
@@ -243,31 +242,28 @@
       if (!form) return;
 
       form.addEventListener("submit", async (e) => {
-        const email = emailInput.value.trim();
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
         if (!email || !emailInput.checkValidity()) {
-          e.preventDefault();
           statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
           return;
         }
         if (!consentInput.checked) {
-          e.preventDefault();
           statusEl.textContent = "Cochez la case de consentement pour continuer.";
           return;
         }
 
-        if (form.getAttribute("action") === "#") {
-          e.preventDefault();
-          statusEl.textContent = "Formulaire prêt : reliez l'action à votre widget Mailjet ou Brevo pour enregistrer l'adresse.";
-          return;
-        }
-
+        statusEl.textContent = "Envoi en cours...";
         try {
           await fetch(form.action, {
             method: form.method || "POST",
             mode: "no-cors",
-            body: new URLSearchParams(new FormData(form))
+            body: new URLSearchParams({
+              email,
+              consent: "Oui",
+              source: "Site 0press.com"
+            })
           });
-          e.preventDefault();
           statusEl.textContent = "Inscription envoyée. Vérifiez votre boîte mail si la confirmation est active.";
           form.reset();
         } catch {
