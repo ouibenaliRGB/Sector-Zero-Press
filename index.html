@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sector Zero Press — Jeux HTML &amp; Fanzines</title>
-  <link rel="icon" type="image/jpeg"assets/logo-sector-zero-press.jpg" />
+  <link rel="icon" type="image/jpeg" href="ressources/logo-sector-zero-press.jpg" />
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
     .wrap { max-width:980px; margin:0 auto; padding:40px 20px; }
@@ -23,6 +23,13 @@
     }
     .site-nav a.primary { background:#f0a830; color:#0d141b; border-color:#f0a830; }
     .site-nav a:hover { border-color:#f0a830; }
+    .top-nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .top-nav a {
+      padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.88rem; font-weight:600;
+      background:#14202b; color:#9fb0bf; border:1px solid #263645;
+    }
+    .top-nav a[aria-current="page"] { background:#2b1d0b; color:#fde6b8; border-color:#f0a830; }
+    .top-nav a:hover { color:#eef3f7; border-color:#f0a830; }
     header > p { margin:12px 0 0; color:#9fb0bf; }
     .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
     .game-card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; margin-top:24px; }
@@ -99,6 +106,12 @@
           <a href="#alertes-patchs">Alertes patchs</a>
         </nav>
       </div>
+      <nav class="top-nav" aria-label="Sections du portail">
+        <a href="index.html" aria-current="page">Catalogue</a>
+        <a href="notes.html">Article &amp; Technique</a>
+        <a href="#jouer-neon-drift">Neon Drift</a>
+        <a href="#jouer-neon-breaker">Néon Breaker</a>
+      </nav>
       <p>Jeux de Met-AII pour Sector Zero Press.</p>
     </header>
 
