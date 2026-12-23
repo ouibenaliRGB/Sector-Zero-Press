@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sector Zero Press — Jeux HTML & Fanzines</title>
+  <title>Sector Zero Press — Jeux HTML &amp; Fanzines</title>
   <link rel="icon" type="image/jpeg" href="ressources/logo-sector-zero-press.jpg" />
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
@@ -164,21 +164,21 @@
 
       <div class="footer-meta">
         <span>Éditeur : Sector Zero Press — Contact : oui.benali@gmail.com</span>
-        <span>Catalogue évolutif — 0press.com</span>
+        <span>Catalogue évolutif — sector0press.com</span>
       </div>
     </footer>
   </div>
 
   <script>
-    const VERSIONS_URL = "https://votresite.com/patch/versions.json";
+    const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
 
     const LEGAL_CONTENT = {
       mentions: {
         title: "Mentions légales",
         html: `
           <p><strong>Éditeur :</strong> Sector Zero Press (publication de Met-AII) — Contact : <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a>.</p>
-          <p><strong>Adresse de publication :</strong> À compléter avec votre adresse postale professionnelle ou de domiciliation (requis pour l'éditeur).</p>
-          <p><strong>Hébergement :</strong> À compléter avec la dénomination sociale, l'adresse et les coordonnées de votre hébergeur web (ex. GitHub, Inc. / hébergeur de 0press.com).</p>
+          <p><strong>Adresse de publication :</strong> 69400 Limas, France.</p>
+          <p><strong>Hébergement :</strong> GitHub, Inc. — Domaine sector0press.com.</p>
         `
       },
       confidentialite: {
@@ -186,131 +186,5 @@
         html: `
           <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
           <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
-          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script (ou prestataire d'e-mailing configuré).</p>
-          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
-          <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:oui.benali@gmail.com" style="color:#f0a830;">oui.benali@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
-        `
-      },
-      cookies: {
-        title: "Cookies & embeds tiers",
-        html: `
-          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du lancement d'un jeu).</p>
-          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire pour éviter l'affichage d'anciens caches.</p>
-        `
-      }
-    };
-
-    async function initItchPatcher() {
-      let manifest;
-      try {
-        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        manifest = await res.json();
-      } catch (err) {
-        console.warn("Patcher : impossible de lire versions.json", err);
-        return;
-      }
-
-      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
-        const key = card.dataset.game;
-        const embedId = card.dataset.embed;
-        const color = card.dataset.color || "333333";
-        const localVersion = card.dataset.localVersion;
-        const remote = manifest[key];
-        const iframe = card.querySelector("iframe");
-        const bar = card.querySelector(".patch-bar");
-
-        if (!remote || !iframe || !bar) return;
-
-        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
-        if (remote.version === localVersion) {
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
-          return;
-        }
-
-        const notes = Array.isArray(remote.notes) && remote.notes.length
-          ? ` — ${remote.notes.join(" • ")}`
-          : "";
-
-        bar.hidden = false;
-        bar.innerHTML = `
-          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
-          <button type="button" class="btn-patch">Appliquer le patch</button>
-          <a class="btn-itch" href="${remote.itchUrl}" target="_blank" rel="noopener">itch.io</a>
-        `;
-
-        bar.querySelector(".btn-patch").addEventListener("click", () => {
-          card.dataset.localVersion = remote.version;
-          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
-          if (!remote.mandatory) bar.hidden = true;
-        });
-      });
-    }
-
-    function initFooterSignup() {
-      const form = document.getElementById("patch-signup-form");
-      const emailInput = document.getElementById("signup-email");
-      const consentInput = document.getElementById("signup-consent");
-      const statusEl = document.getElementById("signup-status");
-      if (!form) return;
-
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim().toLowerCase();
-        if (!email || !emailInput.checkValidity()) {
-          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
-          return;
-        }
-        if (!consentInput.checked) {
-          statusEl.textContent = "Cochez la case de consentement pour continuer.";
-          return;
-        }
-
-        statusEl.textContent = "Envoi en cours...";
-        try {
-          await fetch(form.action, {
-            method: form.method || "POST",
-            mode: "no-cors",
-            body: new URLSearchParams({
-              email,
-              consent: "Oui",
-              source: "Site 0press.com"
-            })
-          });
-          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
-          form.reset();
-        } catch {
-          statusEl.textContent = "Envoi impossible pour le moment.";
-        }
-      });
-    }
-
-    function initLegalPanel() {
-      const panel = document.getElementById("legal-panel");
-      if (!panel) return;
-
-      document.querySelectorAll("[data-legal]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = LEGAL_CONTENT[btn.dataset.legal];
-          if (!item) return;
-          panel.hidden = false;
-          panel.innerHTML = `
-            <h3>${item.title}</h3>
-            ${item.html}
-            <button type="button" class="legal-close" id="close-legal">Fermer</button>
-          `;
-          panel.querySelector("#close-legal").addEventListener("click", () => {
-            panel.hidden = true;
-          });
-        });
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      initItchPatcher();
-      initFooterSignup();
-      initLegalPanel();
-    });
-  </script>
-</body>
-</html>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script.</p>
+          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée
