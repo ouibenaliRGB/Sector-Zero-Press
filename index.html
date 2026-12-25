@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Articles &amp; News — Sector Zero Press</title>
+  <title>Sector Zero Press — Jeux HTML &amp; Fanzines</title>
   <link rel="icon" type="image/jpeg" href="ressources/logo-sector-zero-press.jpg" />
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
@@ -31,61 +31,104 @@
     .top-nav a[aria-current="page"] { background:#2b1d0b; color:#fde6b8; border-color:#f0a830; }
     .top-nav a:hover { color:#eef3f7; border-color:#f0a830; }
     header > p { margin:12px 0 0; color:#9fb0bf; }
-    .tag { color:#f0a830; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; }
-
-    .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
-    .filter-btn {
-      padding:8px 14px; border-radius:8px; border:1px solid #263645;
-      background:#14202b; color:#9fb0bf; font-weight:600; font-size:0.9rem; cursor:pointer;
+    .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
+    .game-card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; margin-top:24px; }
+    .game-card.featured { border-color:#f0a830; }
+    .game-card h2 { margin:6px 0 8px; font-size:1.25rem; }
+    .patch-bar {
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      background:#2b1d0b; border:1px solid #f0a830; color:#fde6b8;
+      padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.92rem;
     }
-    .filter-btn:hover, .filter-btn[aria-pressed="true"] {
-      background:#2b1d0b; color:#fde6b8; border-color:#f0a830;
+    .patch-bar button, .patch-bar a {
+      padding:6px 12px; border-radius:6px; font-weight:600; text-decoration:none; cursor:pointer; border:0;
     }
-
-    .news-strip {
-      background:#14202b; border:1px solid #263645; border-radius:10px;
-      padding:18px 20px; margin-bottom:24px;
-    }
-    .news-strip h2 { margin:4px 0 12px; font-size:1.15rem; }
-    .news-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-    .news-item {
-      display:flex; flex-wrap:wrap; align-items:baseline; gap:10px;
-      padding:10px 12px; border-radius:8px; background:#0d141b; border:1px solid #263645;
-    }
-    .news-date { color:#f0a830; font-size:0.84rem; font-weight:700; white-space:nowrap; }
-    .news-badge {
-      font-size:0.75rem; padding:2px 8px; border-radius:999px;
-      background:#263645; color:#eef3f7; text-transform:uppercase; letter-spacing:0.05em;
-    }
-    .news-text { color:#d7e2ec; font-size:0.93rem; }
-
-    .article-card {
-      background:#14202b; border:1px solid #263645; border-radius:10px;
-      padding:24px; margin-top:20px; line-height:1.65;
-    }
-    .article-meta {
-      display:flex; flex-wrap:wrap; gap:12px; align-items:center;
-      color:#9fb0bf; font-size:0.86rem; margin-bottom:8px;
-    }
-    .article-card h2 { margin:4px 0 10px; font-size:1.35rem; }
-    .article-card p { margin:0 0 12px; color:#d7e2ec; }
-    .article-extra { margin-top:12px; padding-top:12px; border-top:1px solid #263645; color:#9fb0bf; }
-    .btn-toggle {
-      margin-top:6px; padding:7px 14px; border-radius:6px; border:0;
-      background:#f0a830; color:#0d141b; font-weight:700; font-size:0.88rem; cursor:pointer;
-    }
-    .card-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-    .card-links a {
-      padding:7px 12px; border-radius:6px; text-decoration:none;
-      background:#263645; color:#eef3f7; font-size:0.88rem; font-weight:600;
-    }
-    .card-links a:hover { background:#f0a830; color:#0d141b; }
+    .btn-patch { background:#f0a830; color:#0d141b; }
+    .btn-itch { background:#263645; color:#eef3f7; }
+    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:#0b1117; }
+    .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
 
     footer {
-      margin-top:44px; padding-top:24px; border-top:1px solid #263645;
-      color:#9fb0bf; font-size:0.9rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+      margin-top:44px; padding-top:28px;
+      border-top:1px solid #263645; color:#9fb0bf; font-size:0.92rem;
     }
-    footer a { color:#f0a830; text-decoration:none; }
+    .contact-card {
+      background:#14202b; border:1px solid #263645; border-radius:10px;
+      padding:20px; margin-bottom:20px;
+    }
+    .contact-card h2 { margin:4px 0 6px; font-size:1.15rem; color:#eef3f7; }
+    .contact-card > p { margin:0 0 14px; color:#9fb0bf; font-size:0.9rem; }
+    .contact-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:12px; margin-bottom:16px;
+    }
+    .contact-box {
+      background:#0d141b; border:1px solid #263645; border-radius:8px; padding:12px 14px;
+    }
+    .contact-box strong {
+      display:block; color:#f0a830; font-size:0.78rem;
+      letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;
+    }
+    .contact-box a { color:#eef3f7; text-decoration:none; font-weight:600; word-break:break-word; }
+    .contact-box a:hover { color:#f0a830; text-decoration:underline; }
+    .contact-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+    .btn-copy {
+      padding:7px 12px; border-radius:6px; border:1px solid #263645;
+      background:#263645; color:#eef3f7; font-size:0.86rem; font-weight:600; cursor:pointer;
+    }
+    .btn-copy:hover { border-color:#f0a830; }
+    .contact-form .field-row {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+      gap:10px; margin-bottom:10px;
+    }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width:100%; box-sizing:border-box; padding:10px 12px;
+      border-radius:6px; border:1px solid #263645;
+      background:#0d141b; color:#eef3f7; font-family:inherit; font-size:0.93rem;
+    }
+    .contact-form textarea { min-height:92px; resize:vertical; margin-bottom:10px; }
+    .contact-form button[type="submit"] {
+      padding:10px 16px; border-radius:6px; border:0;
+      background:#f0a830; color:#0d141b; font-weight:700; cursor:pointer;
+    }
+    .contact-status { margin-top:10px; font-size:0.88rem; color:#fde6b8; min-height:1.2em; }
+
+    .footer-signup {
+      background:#14202b; border:1px solid #263645; border-radius:10px;
+      padding:20px; margin-bottom:20px;
+    }
+    .footer-signup h2 { margin:4px 0 6px; font-size:1.1rem; color:#eef3f7; }
+    .footer-signup p { margin:0 0 14px; color:#9fb0bf; font-size:0.9rem; }
+    .signup-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .signup-row input[type="email"] {
+      flex:1 1 240px; min-width:0; padding:10px 12px;
+      border-radius:6px; border:1px solid #263645;
+      background:#0d141b; color:#eef3f7; font-size:0.95rem;
+    }
+    .signup-row button {
+      padding:10px 16px; border-radius:6px; border:0;
+      background:#f0a830; color:#0d141b; font-weight:700; cursor:pointer;
+    }
+    .consent-label {
+      display:flex; align-items:flex-start; gap:8px;
+      margin-top:10px; font-size:0.82rem; color:#9fb0bf; cursor:pointer;
+    }
+    .signup-status { margin-top:10px; font-size:0.88rem; color:#fde6b8; min-height:1.2em; }
+    .legal-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
+    .legal-links button {
+      background:none; border:0; padding:0; color:#f0a830;
+      font-size:0.88rem; text-decoration:underline; cursor:pointer;
+    }
+    .legal-box {
+      background:#14202b; border:1px solid #263645; border-radius:10px;
+      padding:18px; margin-bottom:18px; color:#d7e2ec; font-size:0.88rem; line-height:1.55;
+    }
+    .legal-box h3 { margin:0 0 8px; color:#eef3f7; font-size:1rem; }
+    .legal-close {
+      margin-top:10px; padding:6px 12px; border-radius:6px; border:0;
+      background:#263645; color:#eef3f7; cursor:pointer; font-weight:600;
+    }
+    .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
   </style>
 </head>
 <body>
@@ -96,161 +139,362 @@
           <img class="brand-logo" src="ressources/logo-sector-zero-press.jpg" alt="Logo Sector Zero Press" />
           <div>
             <div class="tag">SZ // 00 — Micro-label</div>
-            <h1>Articles &amp; News</h1>
+            <h1>Sector Zero Press</h1>
           </div>
         </div>
         <nav class="site-nav" aria-label="Navigation principale">
-          <a href="index.html">Jeux</a>
+          <a href="./" aria-current="page">Jeux</a>
           <a class="primary" href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Bibliothèque interactive</a>
-          <a href="index.html#contact-fiche">Contact</a>
-          <a href="index.html#alertes-patchs">Alertes patchs</a>
+          <a href="#contact-fiche">Contact</a>
+          <a href="#alertes-patchs">Alertes patchs</a>
         </nav>
       </div>
       <nav class="top-nav" aria-label="Sections du portail">
-        <a href="index.html">Catalogue</a>
-        <a href="articles.html" aria-current="page">Articles &amp; News</a>
+        <a href="index.html" aria-current="page">Catalogue</a>
+        <a href="articles.html">Articles &amp; News</a>
         <a href="notes.html">Article &amp; Technique</a>
-        <a href="index.html#contact-fiche">Fiche contact</a>
+        <a href="#jouer-vecteur-orbital">Vecteur Orbital</a>
+        <a href="#jouer-neon-drift">Neon Drift</a>
+        <a href="#jouer-neon-breaker">Néon Breaker</a>
+        <a href="#contact-fiche">Fiche contact</a>
       </nav>
-      <p>Chroniques de développement, notes de sortie et brèves de Sector Zero Press.</p>
+      <p>Jeux de Met-AII pour Sector Zero Press.</p>
     </header>
 
     <main>
-      <div class="filter-bar" role="group" aria-label="Filtrer les articles et news">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tout</button>
-        <button type="button" class="filter-btn" data-filter="jeux" aria-pressed="false">Jeux &amp; Patchs</button>
-        <button type="button" class="filter-btn" data-filter="edition" aria-pressed="false">Édition &amp; Fanzines</button>
-        <button type="button" class="filter-btn" data-filter="atelier" aria-pressed="false">Atelier</button>
-      </div>
-
-      <section class="news-strip" aria-labelledby="news-title">
-        <div class="tag">Brèves // Journal</div>
-        <h2 id="news-title">Dernières news</h2>
-        <ul class="news-list">
-          <li class="news-item" data-category="jeux">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Jeux &amp; Patchs</span>
-            <span class="news-text">Intégration de <strong>VECTEUR ORBITAL // 09</strong> (SZ-005) en lecture directe sur le catalogue.</span>
-          </li>
-          <li class="news-item" data-category="edition">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Édition</span>
-            <span class="news-text">Accès direct à la bibliothèque interactive <code>Dfg</code> depuis la barre supérieure.</span>
-          </li>
-          <li class="news-item" data-category="atelier">
-            <span class="news-date">Déc. 2026</span>
-            <span class="news-badge">Atelier</span>
-            <span class="news-text">Centralisation des retours sur <code>sector0press@gmail.com</code> et activation du widget Ko-fi.</span>
-          </li>
-        </ul>
+      <section id="jouer-vecteur-orbital" class="game-card featured" data-game="vecteur-orbital-09" data-embed="21822966" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-005 // Lecture directe — Nouveau</div>
+        <h2>VECTEUR ORBITAL // 09</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21822966?color=333333"><a href="https://met-aii.itch.io/orbital-vector-09">Play ORBITAL VECTOR // 09 on itch.io</a></iframe>
+        </div>
       </section>
 
-      <article class="article-card" data-category="jeux">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-03 // Jeux &amp; Patchs</span>
-          <span>•</span>
-          <span>Vecteur Orbital // 09 : trajectoires courtes et rejouabilité</span>
+      <section class="game-card" data-game="ctrl-c-ctrl-s" data-embed="21699491" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-003 // Lecture directe</div>
+        <h2>CTRL+C / CTRL+S : Panique au bureau !</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21699491?color=333333"></iframe>
         </div>
-        <h2>Mettre en orbite un mini-jeu HTML5 sans alourdir le portail</h2>
-        <p>
-          Avec <strong>VECTEUR ORBITAL // 09</strong>, l'enjeu était de proposer une prise en main immédiate dans un
-          cadre <code>640×380</code> tout en gardant la possibilité de pousser des correctifs via le manifeste
-          <code>versions.json</code>.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            Chaque fiche jeu conserve son identifiant d'embed <code>itch.io</code> et sa version locale déclarée
-            (<code>data-local-version</code>). Lorsqu'un patch est publié, la barre d'alerte propose l'application
-            directe sans recharger tout le catalogue.
-          </p>
-        </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="index.html#jouer-vecteur-orbital">Jouer à Vecteur Orbital // 09</a>
-          <a href="notes.html">Voir la fiche technique</a>
-        </div>
-      </article>
+      </section>
 
-      <article class="article-card" data-category="edition">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-02 // Édition &amp; Fanzines</span>
-          <span>•</span>
-          <span>Fanzines, carnets et lectures interactives</span>
+      <section class="game-card" data-game="attrape-etoiles" data-embed="21630853" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-002 // Lecture directe</div>
+        <h2>Attrape-Étoiles</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21630853?color=333333"></iframe>
         </div>
-        <h2>Penser un catalogue comme une archive vivante</h2>
-        <p>
-          Le portail relie des prototypes jouables à des formats plus longs (fanzines, récits interactifs, notes
-          d'atelier) afin qu'une sortie ne disparaisse pas après le premier clic.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            La séparation entre <code>index.html</code> (lecture directe), <code>articles.html</code> (news et
-            chroniques) et <code>notes.html</code> (documentation technique) évite les pages interminables tout en
-            gardant un code léger.
-          </p>
-        </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Ouvrir la bibliothèque interactive</a>
-        </div>
-      </article>
+      </section>
 
-      <article class="article-card" data-category="atelier">
-        <div class="article-meta">
-          <span class="tag">SZ-ART-01 // Atelier</span>
-          <span>•</span>
-          <span>Limas (69400) — Micro-label indépendant</span>
+      <section id="jouer-neon-drift" class="game-card" data-game="neon-drift" data-embed="21631416" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-001 // Lecture directe</div>
+        <h2>Neon Drift</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="960" height="660"
+            src="https://itch.io/embed-upload/21631416?color=333333"></iframe>
         </div>
-        <h2>Zéro infrastructure lourde : GitHub Pages, Apps Script et Ko-fi</h2>
-        <p>
-          Pour maintenir un rythme de publication soutenu sans frais fixes, le site s'appuie sur des fichiers
-          statiques, un endpoint Google Apps Script pour les alertes patchs et un canal de soutien direct.
-        </p>
-        <div class="article-extra" hidden>
-          <p>
-            Les retours de playtest, propositions d'exposition ou signalements de bugs convergent vers
-            <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a>.
-          </p>
+      </section>
+
+      <section id="jouer-neon-breaker" class="game-card" data-game="neon-breaker" data-embed="21769252" data-color="333333" data-local-version="1.0.0">
+        <div class="tag">SZ-004 // Lecture directe</div>
+        <h2>Néon Breaker</h2>
+        <div class="patch-bar" hidden></div>
+        <div class="embed-wrap">
+          <iframe frameborder="0" allowfullscreen="" width="640" height="380"
+            src="https://itch.io/embed-upload/21769252?color=333333"></iframe>
         </div>
-        <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
-        <div class="card-links">
-          <a href="index.html#contact-fiche">Accéder à la fiche contact</a>
-          <a href="index.html#alertes-patchs">S'inscrire aux alertes patchs</a>
-        </div>
-      </article>
+      </section>
     </main>
 
     <footer>
-      <span>Sector Zero Press — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Retour au catalogue</a></span>
+      <section class="contact-card" id="contact-fiche" aria-labelledby="contact-title">
+        <div class="tag">SZ // Fiche Contact</div>
+        <h2 id="contact-title">Contacter Sector Zero Press</h2>
+        <p>Retours de playtest, signalement de bug, propositions éditoriales ou expositions.</p>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <strong>Éditrice &amp; autrice</strong>
+            <span>Ouiam Benali (Met-AII)</span>
+          </div>
+          <div class="contact-box">
+            <strong>Courriel direct</strong>
+            <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a>
+          </div>
+          <div class="contact-box">
+            <strong>Territoire</strong>
+            <span>Limas (69400), France</span>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn-copy" id="copy-email-btn">Copier l'adresse e-mail</button>
+          <a class="btn-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Profil itch.io</a>
+          <a class="btn-itch" href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Bibliothèque Dfg</a>
+          <a class="btn-itch" href="https://ko-fi.com/sector0press" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+        </div>
+
+        <form class="contact-form" id="direct-contact-form" novalidate>
+          <div class="field-row">
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Votre nom ou pseudo" aria-label="Votre nom ou pseudo" />
+            <input id="contact-reply" name="reply" type="email" autocomplete="email" placeholder="Votre e-mail de réponse (optionnel)" aria-label="Votre e-mail de réponse" />
+            <select id="contact-topic" name="topic" aria-label="Objet du message">
+              <option value="Playtest / Bug">Playtest / Bug</option>
+              <option value="Fanzine / Édition">Fanzine / Édition</option>
+              <option value="Exposition / Rencontre">Exposition / Rencontre</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <textarea id="contact-message" name="message" required placeholder="Écrivez votre message ici..." aria-label="Message"></textarea>
+          <button type="submit">Composer l'e-mail</button>
+          <div class="contact-status" id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <div class="footer-signup" id="alertes-patchs">
+        <div class="tag">SZ // Alertes Patchs</div>
+        <h2>Recevoir les notes de mise à jour</h2>
+        <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
+
+        <form id="patch-signup-form"
+          action="https://script.google.com/macros/s/AKfycbw60r_IcwtTAmQC0htcj9vd3MX9j_1TKV9D0VVr8Bi0Ywmc6w4k7xyU5nFWNxAsmTOK1w/exec"
+          method="post" novalidate>
+          <div class="signup-row">
+            <input id="signup-email" name="email" type="email" required autocomplete="email"
+              placeholder="votre@adresse.fr" aria-label="Adresse e-mail" />
+            <button type="submit">S'inscrire</button>
+          </div>
+          <label class="consent-label">
+            <input id="signup-consent" type="checkbox" required />
+            <span>
+              J'accepte que mon adresse e-mail soit utilisée pour recevoir les alertes de patchs Sector Zero Press
+              (désinscription en 1 clic dans chaque e-mail).
+            </span>
+          </label>
+          <div class="signup-status" id="signup-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <nav class="legal-links" aria-label="Informations légales">
+        <button type="button" data-legal="mentions">Mentions légales</button>
+        <button type="button" data-legal="confidentialite">Politique de confidentialité (RGPD)</button>
+        <button type="button" data-legal="cookies">Cookies &amp; embeds tiers</button>
+      </nav>
+
+      <div id="legal-panel" class="legal-box" hidden></div>
+
+      <div class="footer-meta">
+        <span>Éditeur : Sector Zero Press — Contact : sector0press@gmail.com</span>
+        <span>Catalogue évolutif — sector0press.com</span>
+      </div>
     </footer>
   </div>
 
   <script>
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b === btn));
-        });
+    const VERSIONS_URL = "https://sector0press.com/patch/versions.json";
+    const CONTACT_EMAIL = "sector0press@gmail.com";
 
-        document.querySelectorAll(".news-item, .article-card").forEach((el) => {
-          const match = filter === "all" || el.dataset.category === filter;
-          el.hidden = !match;
+    const LEGAL_CONTENT = {
+      mentions: {
+        title: "Mentions légales",
+        html: `
+          <p><strong>Éditeur :</strong> Sector Zero Press (publication de Met-AII) — Contact : <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a>.</p>
+          <p><strong>Adresse de publication :</strong> 69400 Limas, France.</p>
+          <p><strong>Hébergement :</strong> GitHub, Inc. — Domaine sector0press.com.</p>
+        `
+      },
+      confidentialite: {
+        title: "Politique de confidentialité (RGPD)",
+        html: `
+          <p><strong>Finalité :</strong> Envoi ponctuel des notes de patch et annonces de jeux HTML Sector Zero Press.</p>
+          <p><strong>Base légale :</strong> Consentement explicite recueilli via la case à cocher du formulaire.</p>
+          <p><strong>Sous-traitants :</strong> Gestion des inscriptions via Google Sheets / Apps Script.</p>
+          <p><strong>Conservation :</strong> Jusqu'à désinscription ou inactivité prolongée de la liste.</p>
+          <p><strong>Vos droits :</strong> Accès, rectification, effacement, limitation et opposition via <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a> ou le lien de désinscription. Réclamation possible auprès de la CNIL.</p>
+        `
+      },
+      cookies: {
+        title: "Cookies &amp; embeds tiers",
+        html: `
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> ainsi qu'un widget de soutien flottant <strong>Ko-fi</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du chargement ou de l'interaction).</p>
+          <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire pour éviter l'affichage d'anciens caches.</p>
+        `
+      }
+    };
+
+    function safeHttpsUrl(url, fallback) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    async function initItchPatcher() {
+      let manifest;
+      try {
+        const res = await fetch(`${VERSIONS_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        manifest = await res.json();
+      } catch (err) {
+        console.warn("Patcher : impossible de lire versions.json", err);
+        return;
+      }
+
+      document.querySelectorAll(".game-card[data-game]").forEach((card) => {
+        const key = card.dataset.game;
+        const embedId = card.dataset.embed;
+        const color = card.dataset.color || "333333";
+        const localVersion = card.dataset.localVersion;
+        const remote = manifest && manifest[key];
+        const iframe = card.querySelector("iframe");
+        const bar = card.querySelector(".patch-bar");
+
+        if (!remote || !iframe || !bar) return;
+
+        const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
+        if (remote.version === localVersion) {
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}`;
+          return;
+        }
+
+        const notes = Array.isArray(remote.notes) && remote.notes.length
+          ? ` — ${remote.notes.join(" • ")}`
+          : "";
+        const itchHref = safeHttpsUrl(remote.itchUrl, "https://met-aii.itch.io/");
+
+        bar.hidden = false;
+        bar.innerHTML = `
+          <span>Patch <strong>v${remote.version}</strong> disponible${notes}</span>
+          <button type="button" class="btn-patch">Appliquer le patch</button>
+          <a class="btn-itch" href="${itchHref}" target="_blank" rel="noopener noreferrer">itch.io</a>
+        `;
+
+        bar.querySelector(".btn-patch").addEventListener("click", () => {
+          card.dataset.localVersion = remote.version;
+          iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
+          if (!remote.mandatory) bar.hidden = true;
         });
       });
-    });
+    }
 
-    document.querySelectorAll(".btn-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".article-card");
-        const extra = card && card.querySelector(".article-extra");
-        if (!extra) return;
-        const isOpen = !extra.hidden;
-        extra.hidden = isOpen;
-        btn.setAttribute("aria-expanded", String(!isOpen));
-        btn.textContent = isOpen ? "Lire la suite" : "Réduire";
+    function initContactCard() {
+      const copyBtn = document.getElementById("copy-email-btn");
+      const form = document.getElementById("direct-contact-form");
+      const statusEl = document.getElementById("contact-status");
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            if (statusEl) statusEl.textContent = `Adresse ${CONTACT_EMAIL} copiée dans le presse-papiers.`;
+          } catch {
+            if (statusEl) statusEl.textContent = `Écrivez à ${CONTACT_EMAIL}.`;
+          }
+        });
+      }
+
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("contact-name")?.value || "").trim();
+        const reply = (document.getElementById("contact-reply")?.value || "").trim();
+        const topic = (document.getElementById("contact-topic")?.value || "Contact").trim();
+        const message = (document.getElementById("contact-message")?.value || "").trim();
+
+        if (!message) {
+          if (statusEl) statusEl.textContent = "Merci d'écrire un message avant d'ouvrir votre messagerie.";
+          return;
+        }
+
+        const subject = encodeURIComponent(`[Sector Zero Press] ${topic}`);
+        const bodyLines = [
+          name ? `De : ${name}` : null,
+          reply ? `Réponse : ${reply}` : null,
+          "",
+          message
+        ].filter((line) => line !== null).join("\n");
+
+        const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+        window.location.href = mailtoUrl;
+        if (statusEl) {
+          statusEl.textContent = `Messagerie ouverte vers ${CONTACT_EMAIL}. Si rien ne s'ouvre, utilisez le bouton de copie.`;
+        }
       });
+    }
+
+    function initFooterSignup() {
+      const form = document.getElementById("patch-signup-form");
+      const emailInput = document.getElementById("signup-email");
+      const consentInput = document.getElementById("signup-consent");
+      const statusEl = document.getElementById("signup-status");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim().toLowerCase();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = "Veuillez saisir une adresse e-mail valide.";
+          return;
+        }
+        if (!consentInput.checked) {
+          statusEl.textContent = "Cochez la case de consentement pour continuer.";
+          return;
+        }
+
+        statusEl.textContent = "Envoi en cours...";
+        try {
+          await fetch(form.action, {
+            method: form.method || "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({
+              email,
+              consent: "Oui",
+              source: "Site sector0press.com"
+            })
+          });
+          statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
+          form.reset();
+        } catch {
+          statusEl.textContent = "Envoi impossible pour le moment.";
+        }
+      });
+    }
+
+    function initLegalPanel() {
+      const panel = document.getElementById("legal-panel");
+      if (!panel) return;
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = LEGAL_CONTENT[btn.dataset.legal];
+          if (!item) return;
+          panel.hidden = false;
+          panel.innerHTML = `
+            <h3>${item.title}</h3>
+            ${item.html}
+            <button type="button" class="legal-close" id="close-legal">Fermer</button>
+          `;
+          panel.querySelector("#close-legal").addEventListener("click", () => {
+            panel.hidden = true;
+          });
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initItchPatcher();
+      initContactCard();
+      initFooterSignup();
+      initLegalPanel();
     });
   </script>
 
