@@ -237,6 +237,7 @@
           <button type="button" class="btn-copy" id="copy-email-btn">Copier l'adresse e-mail</button>
           <a class="btn-itch" href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">Profil itch.io</a>
           <a class="btn-itch" href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Bibliothèque Dfg</a>
+          <a class="btn-itch" href="https://ko-fi.com/sector0press" target="_blank" rel="noopener noreferrer">Ko-fi</a>
         </div>
 
         <form class="contact-form" id="direct-contact-form" novalidate>
@@ -321,7 +322,7 @@
       cookies: {
         title: "Cookies &amp; embeds tiers",
         html: `
-          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du lancement d'un jeu).</p>
+          <p>Le site n'utilise pas de bandeau publicitaire interne, mais intègre des lecteurs de jeux en <code>&lt;iframe&gt;</code> hébergés par <strong>itch.io</strong> ainsi qu'un widget de soutien flottant <strong>Ko-fi</strong> (qui peuvent déposer leurs propres traceurs techniques ou fonctionnels lors du chargement ou de l'interaction).</p>
           <p>La vérification de version (<code>versions.json</code>) utilise un appel réseau sans cookie publicitaire pour éviter l'affichage d'anciens caches.</p>
         `
       }
@@ -493,6 +494,16 @@
       initContactCard();
       initFooterSignup();
       initLegalPanel();
+    });
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
     });
   </script>
 </body>
