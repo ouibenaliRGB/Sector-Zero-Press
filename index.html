@@ -57,10 +57,11 @@
     footer { margin-top:44px; padding-top:28px; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
     .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:20px; }
     .panel h2 { margin:4px 0 6px; font-size:1.15rem; color:var(--text); }
-    .panel > p { margin:0 0 14px; color:var(--muted); font-size:0.9rem; }
+    .panel > p { margin:0 0 14px; color:var(--muted); font-size:0.92rem; line-height:1.6; }
+    code { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:0.88em; color:var(--badge-ink); }
 
     .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px; }
-    .contact-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+    .contact-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; line-height:1.5; }
     .contact-box strong { display:block; color:var(--accent); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
     .contact-box a { color:var(--text); text-decoration:none; font-weight:600; word-break:break-word; }
     .contact-box a:hover { color:var(--accent); text-decoration:underline; }
@@ -117,10 +118,11 @@
         <a href="#jouer-vecteur-orbital">Vecteur Orbital</a>
         <a href="#jouer-neon-drift">Neon Drift</a>
         <a href="#jouer-neon-breaker">Néon Breaker</a>
+        <a href="#qui-sommes-nous">Qui sommes-nous</a>
         <a href="#contact-fiche">Contact</a>
         <a href="#alertes-patchs">Alertes patchs</a>
       </nav>
-      <p>Jeux de Met-AII pour Sector Zero Press.</p>
+      <p>Jeux de MET-AII pour Sector Zero Press.</p>
     </header>
 
     <main>
@@ -173,6 +175,30 @@
             src="https://itch.io/embed-upload/21769252?color=333333"></iframe>
         </div>
       </section>
+
+      <section class="panel" id="qui-sommes-nous" aria-labelledby="about-title" style="margin-top:24px;">
+        <div class="tag">SZ // Identité &amp; Innovation</div>
+        <h2 id="about-title">Qui sommes-nous ?</h2>
+        <p>
+          <strong>Sector Zero Press</strong> est un micro-label indépendant porté par <strong>MET-AII</strong> en
+          <strong>France, dans le Rhône</strong>. Nous concevons des mini-jeux HTML5 jouables sans installation, des
+          fanzines d'enquête, des gamebooks et des archives narratives.
+        </p>
+        <div class="contact-grid" style="margin-bottom:0;">
+          <div class="contact-box">
+            <strong>Innovation 0 Press</strong>
+            <span>Architecture statique autonome, prototypes rapides, alertes patchs légères et zéro dépendance lourde.</span>
+          </div>
+          <div class="contact-box">
+            <strong>Ce que nous faisons</strong>
+            <span>Arcade navigateur, lectures interactives (<code>bibliointeractive.html</code>), chroniques et notes techniques.</span>
+          </div>
+          <div class="contact-box">
+            <strong>Ancrage</strong>
+            <span>France — Rhône · <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -183,8 +209,8 @@
 
         <div class="contact-grid">
           <div class="contact-box">
-            <strong>Éditrice &amp; autrice</strong>
-            <span>Ouiam Benali (Met-AII)</span>
+            <strong>Édition &amp; tech</strong>
+            <span>MET-AII — Sector Zero Press</span>
           </div>
           <div class="contact-box">
             <strong>Courriel direct</strong>
@@ -192,7 +218,7 @@
           </div>
           <div class="contact-box">
             <strong>Territoire</strong>
-            <span>Limas (69400), France</span>
+            <span>France — Rhône</span>
           </div>
         </div>
 
@@ -253,7 +279,7 @@
       <div id="legal-panel" class="panel legal-box" hidden></div>
 
       <div class="footer-meta">
-        <span>Éditeur : Sector Zero Press — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+        <span>Éditeur : Sector Zero Press (MET-AII) — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
         <span><a href="bibliointeractive.html">Bibliothèque</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
       </div>
     </footer>
@@ -267,8 +293,8 @@
       mentions: {
         title: "Mentions légales",
         html: `
-          <p><strong>Éditeur :</strong> Sector Zero Press (publication de Met-AII) — Contact : <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a>.</p>
-          <p><strong>Adresse de publication :</strong> 69400 Limas, France.</p>
+          <p><strong>Éditeur :</strong> Sector Zero Press (publication de MET-AII) — Contact : <a href="mailto:sector0press@gmail.com" style="color:#f0a830;">sector0press@gmail.com</a>.</p>
+          <p><strong>Territoire :</strong> France, Rhône.</p>
           <p><strong>Hébergement :</strong> GitHub, Inc. — Domaine sector0press.com.</p>
         `
       },
