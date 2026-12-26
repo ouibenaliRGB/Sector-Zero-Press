@@ -4,131 +4,95 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sector Zero Press — Jeux HTML &amp; Fanzines</title>
-  <link rel="icon" type="image/jpeg" href="../ressources/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
   <style>
-    body { margin:0; font-family:system-ui,sans-serif; background:#0d141b; color:#eef3f7; }
+    :root {
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
     .wrap { max-width:980px; margin:0 auto; padding:40px 20px; }
-    header { border-bottom:1px solid #263645; padding-bottom:24px; margin-bottom:32px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:32px; }
     .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
     .brand { display:flex; align-items:center; gap:14px; }
-    .brand-logo {
-      width:56px; height:56px; object-fit:contain;
-      border-radius:8px; flex:0 0 auto; background:#14202b;
-    }
+    .brand-logo { width:56px; height:56px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
     .brand h1 { margin:4px 0 0; font-size:1.75rem; }
-    .site-nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .tag { color:var(--accent); font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; }
+    header > p { margin:12px 0 0; color:var(--muted); }
+
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .top-nav { margin-top:14px; }
     .site-nav a {
       padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.92rem;
-      background:#14202b; color:#eef3f7; border:1px solid #263645;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
-    .site-nav a.primary { background:#f0a830; color:#0d141b; border-color:#f0a830; }
-    .site-nav a:hover { border-color:#f0a830; }
-    .top-nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .site-nav a:hover { border-color:var(--accent); }
     .top-nav a {
       padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.88rem; font-weight:600;
-      background:#14202b; color:#9fb0bf; border:1px solid #263645;
+      background:var(--surface); color:var(--muted); border:1px solid var(--border);
     }
-    .top-nav a[aria-current="page"] { background:#2b1d0b; color:#fde6b8; border-color:#f0a830; }
-    .top-nav a:hover { color:#eef3f7; border-color:#f0a830; }
-    header > p { margin:12px 0 0; color:#9fb0bf; }
-    .tag { color:#f0a830; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; }
-    .game-card { background:#14202b; border:1px solid #263645; border-radius:10px; padding:20px; margin-top:24px; }
-    .game-card.featured { border-color:#f0a830; }
-    .game-card h2 { margin:6px 0 8px; font-size:1.25rem; }
+    .top-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .top-nav a:hover { color:var(--text); border-color:var(--accent); }
+
+    .game-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-top:24px; }
+    .game-card.featured { border-color:var(--accent); }
+    .game-card h2 { margin:6px 0 10px; font-size:1.25rem; }
     .patch-bar {
       display:flex; flex-wrap:wrap; align-items:center; gap:10px;
-      background:#2b1d0b; border:1px solid #f0a830; color:#fde6b8;
+      background:var(--badge-bg); border:1px solid var(--accent); color:var(--badge-ink);
       padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.92rem;
     }
     .patch-bar button, .patch-bar a {
       padding:6px 12px; border-radius:6px; font-weight:600; text-decoration:none; cursor:pointer; border:0;
     }
-    .btn-patch { background:#f0a830; color:#0d141b; }
-    .btn-itch { background:#263645; color:#eef3f7; }
-    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:#0b1117; }
+    .btn-patch { background:var(--accent); color:var(--accent-ink); }
+    .btn-itch { background:var(--border); color:var(--text); text-decoration:none; display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; font-size:0.88rem; font-weight:600; }
+    .btn-itch:hover { background:var(--accent); color:var(--accent-ink); }
+    .embed-wrap { position:relative; width:100%; overflow:hidden; border-radius:8px; background:var(--surface-deep); }
     .embed-wrap iframe { max-width:100%; display:block; margin:0 auto; }
 
-    footer {
-      margin-top:44px; padding-top:28px;
-      border-top:1px solid #263645; color:#9fb0bf; font-size:0.92rem;
-    }
-    .contact-card {
-      background:#14202b; border:1px solid #263645; border-radius:10px;
-      padding:20px; margin-bottom:20px;
-    }
-    .contact-card h2 { margin:4px 0 6px; font-size:1.15rem; color:#eef3f7; }
-    .contact-card > p { margin:0 0 14px; color:#9fb0bf; font-size:0.9rem; }
-    .contact-grid {
-      display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-      gap:12px; margin-bottom:16px;
-    }
-    .contact-box {
-      background:#0d141b; border:1px solid #263645; border-radius:8px; padding:12px 14px;
-    }
-    .contact-box strong {
-      display:block; color:#f0a830; font-size:0.78rem;
-      letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;
-    }
-    .contact-box a { color:#eef3f7; text-decoration:none; font-weight:600; word-break:break-word; }
-    .contact-box a:hover { color:#f0a830; text-decoration:underline; }
+    footer { margin-top:44px; padding-top:28px; border-top:1px solid var(--border); color:var(--muted); font-size:0.92rem; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:20px; }
+    .panel h2 { margin:4px 0 6px; font-size:1.15rem; color:var(--text); }
+    .panel > p { margin:0 0 14px; color:var(--muted); font-size:0.9rem; }
+
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px; }
+    .contact-box { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+    .contact-box strong { display:block; color:var(--accent); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+    .contact-box a { color:var(--text); text-decoration:none; font-weight:600; word-break:break-word; }
+    .contact-box a:hover { color:var(--accent); text-decoration:underline; }
     .contact-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
     .btn-copy {
-      padding:7px 12px; border-radius:6px; border:1px solid #263645;
-      background:#263645; color:#eef3f7; font-size:0.86rem; font-weight:600; cursor:pointer;
+      padding:7px 12px; border-radius:6px; border:1px solid var(--border);
+      background:var(--border); color:var(--text); font-size:0.86rem; font-weight:600; cursor:pointer;
     }
-    .btn-copy:hover { border-color:#f0a830; }
-    .contact-form .field-row {
-      display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
-      gap:10px; margin-bottom:10px;
-    }
+    .btn-copy:hover { border-color:var(--accent); }
+    .field-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:10px; }
     .contact-form input, .contact-form select, .contact-form textarea {
-      width:100%; box-sizing:border-box; padding:10px 12px;
-      border-radius:6px; border:1px solid #263645;
-      background:#0d141b; color:#eef3f7; font-family:inherit; font-size:0.93rem;
+      width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border);
+      background:var(--bg); color:var(--text); font-family:inherit; font-size:0.93rem;
     }
     .contact-form textarea { min-height:92px; resize:vertical; margin-bottom:10px; }
-    .contact-form button[type="submit"] {
-      padding:10px 16px; border-radius:6px; border:0;
-      background:#f0a830; color:#0d141b; font-weight:700; cursor:pointer;
-    }
-    .contact-status { margin-top:10px; font-size:0.88rem; color:#fde6b8; min-height:1.2em; }
+    .btn-primary { padding:10px 16px; border-radius:6px; border:0; background:var(--accent); color:var(--accent-ink); font-weight:700; cursor:pointer; }
+    .status { margin-top:10px; font-size:0.88rem; color:var(--badge-ink); min-height:1.2em; }
 
-    .footer-signup {
-      background:#14202b; border:1px solid #263645; border-radius:10px;
-      padding:20px; margin-bottom:20px;
-    }
-    .footer-signup h2 { margin:4px 0 6px; font-size:1.1rem; color:#eef3f7; }
-    .footer-signup p { margin:0 0 14px; color:#9fb0bf; font-size:0.9rem; }
     .signup-row { display:flex; flex-wrap:wrap; gap:10px; }
     .signup-row input[type="email"] {
-      flex:1 1 240px; min-width:0; padding:10px 12px;
-      border-radius:6px; border:1px solid #263645;
-      background:#0d141b; color:#eef3f7; font-size:0.95rem;
+      flex:1 1 240px; min-width:0; padding:10px 12px; border-radius:6px;
+      border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:0.95rem;
     }
-    .signup-row button {
-      padding:10px 16px; border-radius:6px; border:0;
-      background:#f0a830; color:#0d141b; font-weight:700; cursor:pointer;
-    }
-    .consent-label {
-      display:flex; align-items:flex-start; gap:8px;
-      margin-top:10px; font-size:0.82rem; color:#9fb0bf; cursor:pointer;
-    }
-    .signup-status { margin-top:10px; font-size:0.88rem; color:#fde6b8; min-height:1.2em; }
+    .consent-label { display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:0.82rem; color:var(--muted); cursor:pointer; }
+
     .legal-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:14px; }
-    .legal-links button {
-      background:none; border:0; padding:0; color:#f0a830;
-      font-size:0.88rem; text-decoration:underline; cursor:pointer;
-    }
-    .legal-box {
-      background:#14202b; border:1px solid #263645; border-radius:10px;
-      padding:18px; margin-bottom:18px; color:#d7e2ec; font-size:0.88rem; line-height:1.55;
-    }
-    .legal-box h3 { margin:0 0 8px; color:#eef3f7; font-size:1rem; }
-    .legal-close {
-      margin-top:10px; padding:6px 12px; border-radius:6px; border:0;
-      background:#263645; color:#eef3f7; cursor:pointer; font-weight:600;
-    }
+    .legal-links button { background:none; border:0; padding:0; color:var(--accent); font-size:0.88rem; text-decoration:underline; cursor:pointer; }
+    .legal-box { color:#d7e2ec; font-size:0.88rem; line-height:1.55; }
+    .legal-box h3 { margin:0 0 8px; color:var(--text); font-size:1rem; }
+    .legal-close { margin-top:10px; padding:6px 12px; border-radius:6px; border:0; background:var(--border); color:var(--text); cursor:pointer; font-weight:600; }
     .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    .footer-meta a { color:var(--accent); text-decoration:none; }
   </style>
 </head>
 <body>
@@ -136,7 +100,7 @@
     <header>
       <div class="header-top">
         <div class="brand">
-          <img class="brand-logo" src="../ressources/logo.jpg" alt="Logo Sector Zero Press" />
+          <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
           <div>
             <div class="tag">SZ // 00 — Micro-label</div>
             <h1>Sector Zero Press</h1>
@@ -151,14 +115,14 @@
       </div>
       <nav class="top-nav" aria-label="Sections du portail">
         <a href="index.html" aria-current="page">Catalogue</a>
-        <a href="../GR/articles.html">Articles &amp; News</a>
-        <a href="../GR/notes.html">Article &amp; Technique</a>
+        <a href="articles.html">Articles &amp; News</a>
+        <a href="notes.html">Article &amp; Technique</a>
         <a href="#jouer-vecteur-orbital">Vecteur Orbital</a>
         <a href="#jouer-neon-drift">Neon Drift</a>
         <a href="#jouer-neon-breaker">Néon Breaker</a>
         <a href="#contact-fiche">Fiche contact</a>
       </nav>
-      <p>Jeux de Met-AII pour Sector Zero Press.</p>
+      <p>Jeux de Met-AII pour Sector Zero Press — <a href="articles.html" style="color:var(--accent);">lire les dernières news</a>.</p>
     </header>
 
     <main>
@@ -214,7 +178,7 @@
     </main>
 
     <footer>
-      <section class="contact-card" id="contact-fiche" aria-labelledby="contact-title">
+      <section class="panel" id="contact-fiche" aria-labelledby="contact-title">
         <div class="tag">SZ // Fiche Contact</div>
         <h2 id="contact-title">Contacter Sector Zero Press</h2>
         <p>Retours de playtest, signalement de bug, propositions éditoriales ou expositions.</p>
@@ -253,14 +217,14 @@
             </select>
           </div>
           <textarea id="contact-message" name="message" required placeholder="Écrivez votre message ici..." aria-label="Message"></textarea>
-          <button type="submit">Composer l'e-mail</button>
-          <div class="contact-status" id="contact-status" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn-primary">Composer l'e-mail</button>
+          <div class="status" id="contact-status" role="status" aria-live="polite"></div>
         </form>
       </section>
 
-      <div class="footer-signup" id="alertes-patchs">
+      <section class="panel" id="alertes-patchs" aria-labelledby="patchs-title">
         <div class="tag">SZ // Alertes Patchs</div>
-        <h2>Recevoir les notes de mise à jour</h2>
+        <h2 id="patchs-title">Recevoir les notes de mise à jour</h2>
         <p>Un e-mail uniquement lors d'un patch ou d'une nouvelle sortie HTML.</p>
 
         <form id="patch-signup-form"
@@ -269,7 +233,7 @@
           <div class="signup-row">
             <input id="signup-email" name="email" type="email" required autocomplete="email"
               placeholder="votre@adresse.fr" aria-label="Adresse e-mail" />
-            <button type="submit">S'inscrire</button>
+            <button type="submit" class="btn-primary">S'inscrire</button>
           </div>
           <label class="consent-label">
             <input id="signup-consent" type="checkbox" required />
@@ -278,9 +242,9 @@
               (désinscription en 1 clic dans chaque e-mail).
             </span>
           </label>
-          <div class="signup-status" id="signup-status" role="status" aria-live="polite"></div>
+          <div class="status" id="signup-status" role="status" aria-live="polite"></div>
         </form>
-      </div>
+      </section>
 
       <nav class="legal-links" aria-label="Informations légales">
         <button type="button" data-legal="mentions">Mentions légales</button>
@@ -288,11 +252,11 @@
         <button type="button" data-legal="cookies">Cookies &amp; embeds tiers</button>
       </nav>
 
-      <div id="legal-panel" class="legal-box" hidden></div>
+      <div id="legal-panel" class="panel legal-box" hidden></div>
 
       <div class="footer-meta">
-        <span>Éditeur : Sector Zero Press — Contact : sector0press@gmail.com</span>
-        <span>Catalogue évolutif — sector0press.com</span>
+        <span>Éditeur : Sector Zero Press — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+        <span><a href="articles.html">Articles &amp; News</a> · <a href="notes.html">Notes techniques</a> · sector0press.com</span>
       </div>
     </footer>
   </div>
@@ -357,7 +321,6 @@
         const remote = manifest && manifest[key];
         const iframe = card.querySelector("iframe");
         const bar = card.querySelector(".patch-bar");
-
         if (!remote || !iframe || !bar) return;
 
         const baseSrc = `https://itch.io/embed-upload/${embedId}?color=${color}`;
@@ -366,9 +329,7 @@
           return;
         }
 
-        const notes = Array.isArray(remote.notes) && remote.notes.length
-          ? ` — ${remote.notes.join(" • ")}`
-          : "";
+        const notes = Array.isArray(remote.notes) && remote.notes.length ? ` — ${remote.notes.join(" • ")}` : "";
         const itchHref = safeHttpsUrl(remote.itchUrl, "https://met-aii.itch.io/");
 
         bar.hidden = false;
@@ -377,7 +338,6 @@
           <button type="button" class="btn-patch">Appliquer le patch</button>
           <a class="btn-itch" href="${itchHref}" target="_blank" rel="noopener noreferrer">itch.io</a>
         `;
-
         bar.querySelector(".btn-patch").addEventListener("click", () => {
           card.dataset.localVersion = remote.version;
           iframe.src = `${baseSrc}&v=${encodeURIComponent(remote.version)}&t=${Date.now()}`;
@@ -409,25 +369,15 @@
         const reply = (document.getElementById("contact-reply")?.value || "").trim();
         const topic = (document.getElementById("contact-topic")?.value || "Contact").trim();
         const message = (document.getElementById("contact-message")?.value || "").trim();
-
         if (!message) {
           if (statusEl) statusEl.textContent = "Merci d'écrire un message avant d'ouvrir votre messagerie.";
           return;
         }
-
         const subject = encodeURIComponent(`[Sector Zero Press] ${topic}`);
-        const bodyLines = [
-          name ? `De : ${name}` : null,
-          reply ? `Réponse : ${reply}` : null,
-          "",
-          message
-        ].filter((line) => line !== null).join("\n");
-
-        const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
-        window.location.href = mailtoUrl;
-        if (statusEl) {
-          statusEl.textContent = `Messagerie ouverte vers ${CONTACT_EMAIL}. Si rien ne s'ouvre, utilisez le bouton de copie.`;
-        }
+        const bodyLines = [name ? `De : ${name}` : null, reply ? `Réponse : ${reply}` : null, "", message]
+          .filter((line) => line !== null).join("\n");
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+        if (statusEl) statusEl.textContent = `Messagerie ouverte vers ${CONTACT_EMAIL}.`;
       });
     }
 
@@ -449,17 +399,12 @@
           statusEl.textContent = "Cochez la case de consentement pour continuer.";
           return;
         }
-
         statusEl.textContent = "Envoi en cours...";
         try {
           await fetch(form.action, {
             method: form.method || "POST",
             mode: "no-cors",
-            body: new URLSearchParams({
-              email,
-              consent: "Oui",
-              source: "Site sector0press.com"
-            })
+            body: new URLSearchParams({ email, consent: "Oui", source: "Site sector0press.com" })
           });
           statusEl.textContent = "Inscription enregistrée. Un e-mail de confirmation vient de vous être envoyé.";
           form.reset();
@@ -478,14 +423,8 @@
           const item = LEGAL_CONTENT[btn.dataset.legal];
           if (!item) return;
           panel.hidden = false;
-          panel.innerHTML = `
-            <h3>${item.title}</h3>
-            ${item.html}
-            <button type="button" class="legal-close" id="close-legal">Fermer</button>
-          `;
-          panel.querySelector("#close-legal").addEventListener("click", () => {
-            panel.hidden = true;
-          });
+          panel.innerHTML = `<h3>${item.title}</h3>${item.html}<button type="button" class="legal-close" id="close-legal">Fermer</button>`;
+          panel.querySelector("#close-legal").addEventListener("click", () => { panel.hidden = true; });
         });
       });
     }
