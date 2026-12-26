@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bibliothèque interactive — Sector Zero Press</title>
+  <link rel="icon" type="image/jpeg" href="https://sector0press.com/ressources/logo.jpg" />
+  <style>
+    :root {
+      --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
+      --text:#eef3f7; --muted:#9fb0bf; --accent:#f0a830; --accent-ink:#0d141b;
+      --badge-bg:#2b1d0b; --badge-ink:#fde6b8; --radius:10px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1020px; margin:0 auto; padding:36px 20px 80px; }
+
+    header { border-bottom:1px solid var(--border); padding-bottom:22px; margin-bottom:28px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; background:var(--surface); }
+    .brand h1 { margin:4px 0 0; font-size:1.65rem; }
+    .tag { color:var(--accent); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); }
+
+    .nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .nav a {
+      padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      background:var(--surface); color:var(--text); border:1px solid var(--border);
+    }
+    .nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .nav a:hover { border-color:var(--accent); }
+
+    .controls {
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+      margin-bottom:22px;
+    }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-btn {
+      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
+    }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover {
+      background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent);
+    }
+    .search-input {
+      flex:1 1 220px; max-width:300px; padding:8px 12px; border-radius:8px;
+      border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem;
+    }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:28px; }
+    .book-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+      padding:18px; display:flex; flex-direction:column; gap:10px;
+    }
+    .book-card.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .book-card h2 { margin:0; font-size:1.18rem; }
+    .book-card p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.5; flex:1; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:0.8rem; color:var(--badge-ink); }
+    .pill { background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:2px 9px; }
+    .card-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+    .btn {
+      padding:8px 13px; border-radius:7px; border:0; font-weight:700; font-size:0.88rem; cursor:pointer;
+      background:var(--accent); color:var(--accent-ink); text-decoration:none;
+    }
+    .btn.secondary { background:var(--border); color:var(--text); }
+    .btn.bookmark[aria-pressed="true"] { background:var(--badge-bg); color:var(--badge-ink); border:1px solid var(--accent); }
+
+    .reader {
+      background:var(--surface); border:1px solid var(--accent); border-radius:var(--radius);
+      padding:24px; line-height:1.7;
+    }
+    .reader-head {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+      border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px;
+    }
+    .reader-head h2 { margin:4px 0 0; font-size:1.4rem; }
+    .reader-page { background:var(--surface-deep); border:1px solid var(--border); border-radius:8px; padding:20px; }
+    .reader-page h3 { margin:0 0 10px; color:var(--badge-ink); font-size:1.08rem; }
+    .reader-page p { margin:0 0 12px; color:#d7e2ec; }
+    .puzzle-box {
+      margin-top:14px; padding:12px 14px; border-radius:8px;
+      background:var(--badge-bg); border:1px solid var(--accent); color:var(--badge-ink); font-size:0.9rem;
+    }
+    .reader-nav {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+      margin-top:16px;
+    }
+
+    footer {
+      margin-top:40px; padding-top:20px; border-top:1px solid var(--border);
+      color:var(--muted); font-size:0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-logo" src="https://sector0press.com/ressources/logo.jpg" alt="Logo Sector Zero Press" />
+          <div>
+            <div class="tag">SZ // DFG — Bibliothèque interactive</div>
+            <h1>Lectures &amp; Fanzines</h1>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Navigation">
+          <a class="primary" href="https://sector0press.com/">Catalogue jeux</a>
+          <a href="https://sector0press.com/articles.html">Articles &amp; News</a>
+          <a href="https://sector0press.com/notes.html">Notes techniques</a>
+        </nav>
+      </div>
+      <p>Fanzines d'enquête, gamebooks et archives narratives publiés par Sector Zero Press.</p>
+    </header>
+
+    <main>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filtrer par format">
+          <button type="button" class="filter-btn" data-type="all" aria-pressed="true">Tout</button>
+          <button type="button" class="filter-btn" data-type="fanzine" aria-pressed="false">Fanzine</button>
+          <button type="button" class="filter-btn" data-type="gamebook" aria-pressed="false">Gamebook</button>
+          <button type="button" class="filter-btn" data-type="archive" aria-pressed="false">Archive</button>
+        </div>
+        <input type="search" id="search-input" class="search-input" placeholder="Rechercher un titre ou thème..." aria-label="Rechercher un titre ou thème" />
+      </div>
+
+      <section class="grid" id="library-grid" aria-label="Catalogue des ouvrages"></section>
+
+      <section class="reader" id="reader" aria-live="polite">
+        <div class="reader-head">
+          <div>
+            <div class="tag" id="reader-code">SZ-DFG // LECTURE</div>
+            <h2 id="reader-title">Chargement...</h2>
+          </div>
+          <span class="pill" id="reader-progress">Page 1 / 1</span>
+        </div>
+        <div class="reader-page" id="reader-body"></div>
+        <div class="reader-nav">
+          <button type="button" class="btn secondary" id="prev-page">← Page précédente</button>
+          <button type="button" class="btn" id="next-page">Page suivante →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sector Zero Press — <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span>Limas (69400) · <a href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const BOOKS = [
+      {
+        id: "sous-la-cendre-rouge-1",
+        code: "SZ-FANZINE-01",
+        title: "Sous la cendre rouge n°1",
+        type: "fanzine",
+        format: "72p · Enquête Dark Academia",
+        summary: "Cartes annotées, profils d'archivistes et énigmes sur les strates oubliées d'un campus.",
+        pages: [
+          {
+            heading: "I. Inventaire du sous-sol",
+            text: "Trois registres reliés en toile brune ont été retrouvés derrière une cloison humide. Aucun numéro d'inventaire ne correspond aux catalogues conservés en surface.",
+            clue: "Indice d'archive : la cote rouge renvoie à l'inventaire de 1974."
+          },
+          {
+            heading: "II. Marginalia",
+            text: "En marge du second folio, une main a tracé un compas vers les quais. Chaque rature semble corriger une date plutôt qu'un nom.",
+            clue: "Indice d'archive : comparer la mention « Célestins » avec le plan de coupe."
+          }
+        ]
+      },
+      {
+        id: "archives-brume-sur-saone",
+        code: "SZ-GAMEBOOK-02",
+        title: "Les Archives de Brume-sur-Saône",
+        type: "gamebook",
+        format: "Fiction interactive",
+        summary: "Une enquête fluviale où chaque choix modifie l'état des preuves consignées dans votre carnet.",
+        pages: [
+          {
+            heading: "Folio 01 — Le quai au petit jour",
+            text: "Le brouillard efface la rive opposée. Sur le banc de pierre, une enveloppe cirée attend d'être ouverte ou photographiée."
+          },
+          {
+            heading: "Folio 02 — Deux pistes",
+            text: "Si vous suivez la trace d'encre jusqu'à l'imprimerie, notez « COTE-B » ; si vous interrogez le passeur, notez « BAC-04 »."
+          }
+        ]
+      },
+      {
+        id: "strates-gauloises",
+        code: "SZ-ARCHIVE-03",
+        title: "Notes de terrain : Rhône & mémoires",
+        type: "archive",
+        format: "Dossier de recherche",
+        summary: "Réflexions croisées entre archéologie du bâti, topographie régionale et écriture spéculative.",
+        pages: [
+          {
+            heading: "Notice 01 — Continuités",
+            text: "Les itinéraires anciens ne disparaissent pas d'un bloc : ils se recyclent en sentiers, en digues ou en motifs de fiction."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "sz_dfg_state_v1";
+    let state = {
+      type: "all",
+      query: "",
+      bookId: BOOKS[0].id,
+      pageIndex: 0,
+      bookmarks: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved) state = { ...state, ...saved };
+    } catch {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("library-grid");
+      const q = state.query.trim().toLowerCase();
+      const items = BOOKS.filter((b) => {
+        const typeOk = state.type === "all" || b.type === state.type;
+        const textOk = !q || `${b.title} ${b.summary} ${b.format}`.toLowerCase().includes(q);
+        return typeOk && textOk;
+      });
+
+      grid.innerHTML = items.map((b) => {
+        const isBookmarked = state.bookmarks.includes(b.id);
+        const isActive = b.id === state.bookId;
+        return `
+          <article class="book-card ${isActive ? "active" : ""}">
+            <div class="meta-row">
+              <span class="tag">${b.code}</span>
+              <span class="pill">${b.format}</span>
+            </div>
+            <h2>${b.title}</h2>
+            <p>${b.summary}</p>
+            <div class="card-actions">
+              <button type="button" class="btn open-book" data-id="${b.id}">Lire</button>
+              <button type="button" class="btn secondary bookmark" data-bookmark="${b.id}" aria-pressed="${isBookmarked}">
+                ${isBookmarked ? "★ Favori" : "☆ Favori"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="color:var(--muted);">Aucun ouvrage ne correspond à ce filtre.</p>`;
+
+      grid.querySelectorAll(".open-book").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bookId = btn.dataset.id;
+          state.pageIndex = 0;
+          saveState();
+          renderGrid();
+          renderReader();
+          document.getElementById("reader").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      grid.querySelectorAll("[data-bookmark]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.bookmark;
+          state.bookmarks = state.bookmarks.includes(id)
+            ? state.bookmarks.filter((x) => x !== id)
+            : [...state.bookmarks, id];
+          saveState();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderReader() {
+      const book = BOOKS.find((b) => b.id === state.bookId) || BOOKS[0];
+      state.pageIndex = Math.max(0, Math.min(state.pageIndex, book.pages.length - 1));
+      const page = book.pages[state.pageIndex];
+
+      document.getElementById("reader-code").textContent = `${book.code} // ${book.type.toUpperCase()}`;
+      document.getElementById("reader-title").textContent = book.title;
+      document.getElementById("reader-progress").textContent = `Page ${state.pageIndex + 1} / ${book.pages.length}`;
+      document.getElementById("reader-body").innerHTML = `
+        <h3>${page.heading}</h3>
+        <p>${page.text}</p>
+        ${page.clue ? `<div class="puzzle-box">${page.clue}</div>` : ""}
+      `;
+
+      document.getElementById("prev-page").disabled = state.pageIndex === 0;
+      document.getElementById("next-page").disabled = state.pageIndex >= book.pages.length - 1;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.type = btn.dataset.type;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        saveState();
+        renderGrid();
+      });
+    });
+
+    const searchInput = document.getElementById("search-input");
+    searchInput.value = state.query;
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      saveState();
+      renderGrid();
+    });
+
+    document.getElementById("prev-page").addEventListener("click", () => {
+      if (state.pageIndex > 0) { state.pageIndex--; saveState(); renderReader(); }
+    });
+    document.getElementById("next-page").addEventListener("click", () => {
+      const book = BOOKS.find((b) => b.id === state.bookId) || BOOKS[0];
+      if (state.pageIndex < book.pages.length - 1) { state.pageIndex++; saveState(); renderReader(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowLeft") document.getElementById("prev-page").click();
+      if (e.key === "ArrowRight") document.getElementById("next-page").click();
+    });
+
+    renderGrid();
+    renderReader();
+  </script>
+
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+  <script>
+    kofiWidgetOverlay.draw('sector0press', {
+      'type': 'floating-chat',
+      'floating-chat.donateButton.text': 'Soutenir',
+      'floating-chat.donateButton.background-color': '#323842',
+      'floating-chat.donateButton.text-color': '#fff'
+    });
+  </script>
+</body>
+</html>
