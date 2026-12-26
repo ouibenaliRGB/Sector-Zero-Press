@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bibliothèque interactive — Sector Zero Press</title>
-  <link rel="icon" type="image/jpeg" href="https://sector0press.com/ressources/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="ressources/logo.jpg" />
   <style>
     :root {
       --bg:#0d141b; --surface:#14202b; --surface-deep:#0b1117; --border:#263645;
@@ -13,36 +13,32 @@
     }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:1020px; margin:0 auto; padding:36px 20px 80px; }
+    .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 88px; }
 
-    header { border-bottom:1px solid var(--border); padding-bottom:22px; margin-bottom:28px; }
-    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:26px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
     .brand { display:flex; align-items:center; gap:14px; }
     .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; background:var(--surface); }
-    .brand h1 { margin:4px 0 0; font-size:1.65rem; }
-    .tag { color:var(--accent); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
-    header > p { margin:12px 0 0; color:var(--muted); }
+    .brand h1 { margin:3px 0 0; font-size:1.65rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; }
 
-    .nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .nav { display:flex; flex-wrap:wrap; gap:8px; }
     .nav a {
-      padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
       background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
     .nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+    .nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .nav a:hover { border-color:var(--accent); }
 
-    .controls {
-      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-      margin-bottom:22px;
-    }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:20px; }
     .filters { display:flex; flex-wrap:wrap; gap:8px; }
     .filter-btn {
       padding:7px 13px; border-radius:8px; border:1px solid var(--border);
       background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
     }
-    .filter-btn[aria-pressed="true"], .filter-btn:hover {
-      background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent);
-    }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .search-input {
       flex:1 1 220px; max-width:300px; padding:8px 12px; border-radius:8px;
       border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.92rem;
@@ -66,10 +62,7 @@
     .btn.secondary { background:var(--border); color:var(--text); }
     .btn.bookmark[aria-pressed="true"] { background:var(--badge-bg); color:var(--badge-ink); border:1px solid var(--accent); }
 
-    .reader {
-      background:var(--surface); border:1px solid var(--accent); border-radius:var(--radius);
-      padding:24px; line-height:1.7;
-    }
+    .reader { background:var(--surface); border:1px solid var(--accent); border-radius:var(--radius); padding:24px; line-height:1.7; }
     .reader-head {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
       border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px;
@@ -82,10 +75,8 @@
       margin-top:14px; padding:12px 14px; border-radius:8px;
       background:var(--badge-bg); border:1px solid var(--accent); color:var(--badge-ink); font-size:0.9rem;
     }
-    .reader-nav {
-      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
-      margin-top:16px;
-    }
+    .reader-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
+    .reader-nav-group { display:flex; flex-wrap:wrap; gap:8px; }
 
     footer {
       margin-top:40px; padding-top:20px; border-top:1px solid var(--border);
@@ -99,16 +90,17 @@
     <header>
       <div class="header-top">
         <div class="brand">
-          <img class="brand-logo" src="https://sector0press.com/ressources/logo.jpg" alt="Logo Sector Zero Press" />
+          <img class="brand-logo" src="ressources/logo.jpg" alt="Logo Sector Zero Press" />
           <div>
             <div class="tag">SZ // DFG — Bibliothèque interactive</div>
             <h1>Lectures &amp; Fanzines</h1>
           </div>
         </div>
-        <nav class="nav" aria-label="Navigation">
-          <a class="primary" href="https://sector0press.com/">Catalogue jeux</a>
-          <a href="https://sector0press.com/articles.html">Articles &amp; News</a>
-          <a href="https://sector0press.com/notes.html">Notes techniques</a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a class="primary" href="index.html">Jeux</a>
+          <a href="bibliointeractive.html" aria-current="page">Bibliothèque</a>
+          <a href="articles.html">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
         </nav>
       </div>
       <p>Fanzines d'enquête, gamebooks et archives narratives publiés par Sector Zero Press.</p>
@@ -137,15 +129,18 @@
         </div>
         <div class="reader-page" id="reader-body"></div>
         <div class="reader-nav">
-          <button type="button" class="btn secondary" id="prev-page">← Page précédente</button>
-          <button type="button" class="btn" id="next-page">Page suivante →</button>
+          <div class="reader-nav-group">
+            <button type="button" class="btn secondary" id="prev-page">← Page précédente</button>
+            <button type="button" class="btn" id="next-page">Page suivante →</button>
+          </div>
+          <button type="button" class="btn secondary" id="reset-progress">Réinitialiser</button>
         </div>
       </section>
     </main>
 
     <footer>
       <span>Sector Zero Press — <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span>Limas (69400) · <a href="https://met-aii.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a></span>
+      <span><a href="index.html">Jeux</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
@@ -206,13 +201,7 @@
     ];
 
     const STORAGE_KEY = "sz_dfg_state_v1";
-    let state = {
-      type: "all",
-      query: "",
-      bookId: BOOKS[0].id,
-      pageIndex: 0,
-      bookmarks: []
-    };
+    let state = { type: "all", query: "", bookId: BOOKS[0].id, pageIndex: 0, bookmarks: [] };
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -295,6 +284,7 @@
     }
 
     document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.type === state.type));
       btn.addEventListener("click", () => {
         state.type = btn.dataset.type;
         document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -317,6 +307,14 @@
     document.getElementById("next-page").addEventListener("click", () => {
       const book = BOOKS.find((b) => b.id === state.bookId) || BOOKS[0];
       if (state.pageIndex < book.pages.length - 1) { state.pageIndex++; saveState(); renderReader(); }
+    });
+    document.getElementById("reset-progress").addEventListener("click", () => {
+      state = { type: "all", query: "", bookId: BOOKS[0].id, pageIndex: 0, bookmarks: [] };
+      searchInput.value = "";
+      document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === "all")));
+      saveState();
+      renderGrid();
+      renderReader();
     });
 
     document.addEventListener("keydown", (e) => {
