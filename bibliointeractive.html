@@ -78,8 +78,14 @@
     .reader-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
     .reader-nav-group { display:flex; flex-wrap:wrap; gap:8px; }
 
+    .about-strip {
+      margin-top:24px; background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:18px 20px; line-height:1.6;
+    }
+    .about-strip p { margin:6px 0 0; color:var(--muted); font-size:0.92rem; }
+
     footer {
-      margin-top:40px; padding-top:20px; border-top:1px solid var(--border);
+      margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
       color:var(--muted); font-size:0.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
     }
     footer a { color:var(--accent); text-decoration:none; }
@@ -101,6 +107,7 @@
           <a href="bibliointeractive.html" aria-current="page">Bibliothèque</a>
           <a href="articles.html">Articles &amp; News</a>
           <a href="notes.html">Notes techniques</a>
+          <a href="index.html#qui-sommes-nous">Qui sommes-nous</a>
         </nav>
       </div>
       <p>Fanzines d'enquête, gamebooks et archives narratives publiés par Sector Zero Press.</p>
@@ -136,11 +143,20 @@
           <button type="button" class="btn secondary" id="reset-progress">Réinitialiser</button>
         </div>
       </section>
+
+      <section class="about-strip" aria-label="À propos de Sector Zero Press">
+        <div class="tag">SZ // Innovation 0 Press</div>
+        <p>
+          <strong>Sector Zero Press</strong> est un micro-label indépendant animé par <strong>MET-AII</strong> en
+          <strong>France, dans le Rhône</strong> : prototypes HTML5 sans installation, fanzines interactifs,
+          gamebooks et archives narratives sur une base statique légère.
+        </p>
+      </section>
     </main>
 
     <footer>
-      <span>Sector Zero Press — <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Jeux</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
+      <span>Sector Zero Press (MET-AII) — <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
+      <span>France, Rhône · <a href="index.html">Jeux</a> · <a href="articles.html">Articles</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
