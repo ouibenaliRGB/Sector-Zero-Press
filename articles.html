@@ -13,36 +13,36 @@
     }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:980px; margin:0 auto; padding:40px 20px; }
-    header { border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:32px; }
-    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 88px; }
+    header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
+    .header-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
     .brand { display:flex; align-items:center; gap:14px; }
-    .brand-logo { width:56px; height:56px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
-    .brand h1 { margin:4px 0 0; font-size:1.75rem; }
-    .tag { color:var(--accent); font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; }
-    header > p { margin:12px 0 0; color:var(--muted); }
+    .brand-logo { width:54px; height:54px; object-fit:contain; border-radius:8px; flex:0 0 auto; background:var(--surface); }
+    .brand h1 { margin:3px 0 0; font-size:1.7rem; }
+    .tag { color:var(--accent); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    header > p { margin:12px 0 0; color:var(--muted); font-size:0.95rem; }
 
-    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:10px; }
+    .site-nav, .top-nav { display:flex; flex-wrap:wrap; gap:8px; }
     .top-nav { margin-top:14px; }
     .site-nav a {
-      padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.92rem;
+      padding:8px 13px; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.9rem;
       background:var(--surface); color:var(--text); border:1px solid var(--border);
     }
     .site-nav a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
     .site-nav a:hover { border-color:var(--accent); }
     .top-nav a {
-      padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.88rem; font-weight:600;
+      padding:6px 11px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;
       background:var(--surface); color:var(--muted); border:1px solid var(--border);
     }
     .top-nav a[aria-current="page"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
     .top-nav a:hover { color:var(--text); border-color:var(--accent); }
 
-    .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
     .filter-btn {
-      padding:8px 14px; border-radius:8px; border:1px solid var(--border);
-      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.9rem; cursor:pointer;
+      padding:7px 13px; border-radius:8px; border:1px solid var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:0.88rem; cursor:pointer;
     }
-    .filter-btn:hover, .filter-btn[aria-pressed="true"] { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
+    .filter-btn[aria-pressed="true"], .filter-btn:hover { background:var(--badge-bg); color:var(--badge-ink); border-color:var(--accent); }
 
     .panel, .article-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-top:20px; line-height:1.65; }
     .panel { margin-top:0; }
@@ -80,16 +80,15 @@
         </div>
         <nav class="site-nav" aria-label="Navigation principale">
           <a href="index.html">Jeux</a>
-          <a class="primary" href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Bibliothèque interactive</a>
-          <a href="index.html#contact-fiche">Contact</a>
-          <a href="index.html#alertes-patchs">Alertes patchs</a>
+          <a class="primary" href="bibliointeractive.html">Bibliothèque interactive</a>
+          <a href="articles.html" aria-current="page">Articles &amp; News</a>
+          <a href="notes.html">Notes techniques</a>
         </nav>
       </div>
-      <nav class="top-nav" aria-label="Sections du portail">
-        <a href="index.html">Catalogue</a>
-        <a href="articles.html" aria-current="page">Articles &amp; News</a>
-        <a href="notes.html">Article &amp; Technique</a>
-        <a href="index.html#contact-fiche">Fiche contact</a>
+      <nav class="top-nav" aria-label="Accès rapide">
+        <a href="#news-title">Brèves</a>
+        <a href="index.html#contact-fiche">Contact</a>
+        <a href="index.html#alertes-patchs">Alertes patchs</a>
       </nav>
       <p>Chroniques de développement, notes de sortie et brèves de Sector Zero Press.</p>
     </header>
@@ -114,12 +113,12 @@
           <li class="news-item" data-category="edition">
             <span class="news-date">Déc. 2026</span>
             <span class="news-badge">Édition</span>
-            <span class="news-text">Accès direct à la bibliothèque interactive <code>Dfg</code> depuis la barre supérieure.</span>
+            <span class="news-text">Bibliothèque interactive publiée sur <code>bibliointeractive.html</code>.</span>
           </li>
           <li class="news-item" data-category="atelier">
             <span class="news-date">Déc. 2026</span>
             <span class="news-badge">Atelier</span>
-            <span class="news-text">Centralisation des retours sur <code>sector0press@gmail.com</code> et activation du widget Ko-fi.</span>
+            <span class="news-text">Centralisation des retours sur <code>sector0press@gmail.com</code> et widget Ko-fi actif.</span>
           </li>
         </ul>
       </section>
@@ -146,7 +145,7 @@
         <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
         <div class="card-links">
           <a href="index.html#jouer-vecteur-orbital">Jouer à Vecteur Orbital // 09</a>
-          <a href="notes.html">Voir la fiche technique</a>
+          <a href="notes.html">Notes techniques</a>
         </div>
       </article>
 
@@ -163,13 +162,13 @@
         </p>
         <div class="article-extra" hidden>
           <p>
-            La séparation entre <code>index.html</code> (catalogue), <code>articles.html</code> (news et
-            chroniques) et <code>notes.html</code> (architecture technique) garde chaque page lisible et à la racine.
+            Les pages <code>index.html</code>, <code>articles.html</code>, <code>notes.html</code> et
+            <code>bibliointeractive.html</code> partagent la même racine pour éviter tout décalage de chemin.
           </p>
         </div>
         <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
         <div class="card-links">
-          <a href="https://ouibenalirgb.github.io/Dfg/" target="_blank" rel="noopener noreferrer">Ouvrir la bibliothèque interactive</a>
+          <a href="bibliointeractive.html">Ouvrir la bibliothèque interactive</a>
         </div>
       </article>
 
@@ -192,7 +191,7 @@
         </div>
         <button type="button" class="btn-toggle" aria-expanded="false">Lire la suite</button>
         <div class="card-links">
-          <a href="index.html#contact-fiche">Fiche contact</a>
+          <a href="index.html#contact-fiche">Contact</a>
           <a href="index.html#alertes-patchs">Alertes patchs</a>
         </div>
       </article>
@@ -200,7 +199,7 @@
 
     <footer>
       <span>Sector Zero Press — Contact : <a href="mailto:sector0press@gmail.com">sector0press@gmail.com</a></span>
-      <span><a href="index.html">Catalogue</a> · <a href="notes.html">Notes techniques</a></span>
+      <span><a href="index.html">Jeux</a> · <a href="bibliointeractive.html">Bibliothèque</a> · <a href="notes.html">Notes</a></span>
     </footer>
   </div>
 
